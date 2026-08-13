@@ -6,6 +6,7 @@ import ArrowIcon from "../common/ArrowIcon";
 
 export default function PortfolioHeader() {
   const [activeSection, setActiveSection] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let frame = 0;
@@ -46,10 +47,34 @@ export default function PortfolioHeader() {
   const headerSocialLinks = profile.socialLinks.filter(
     (link) => link.label === "LinkedIn" || link.label === "GitHub",
   );
+  const activeLabel =
+    navigationItems.find((section) => section.id === activeSection)?.label ??
+    "Portfolio";
 
   return (
     <header className="site-header">
-      <nav aria-label="Primary navigation">
+      <div className="mobile-nav-bar">
+        <span>{activeLabel}</span>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((current) => !current)}
+        >
+          {menuOpen ? "Close" : "Menu"}
+          <span className="menu-icon" aria-hidden="true">
+            <i />
+            <i />
+          </span>
+        </button>
+      </div>
+
+      <nav
+        id="primary-navigation"
+        aria-label="Primary navigation"
+        className={menuOpen ? "is-open" : undefined}
+      >
         <div className="nav-sections">
           {navigationItems.map((section) => (
             <a
@@ -57,6 +82,7 @@ export default function PortfolioHeader() {
               href={`#${section.id}`}
               className={activeSection === section.id ? "active" : undefined}
               aria-current={activeSection === section.id ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
             >
               <span>{section.label}</span>
             </a>
@@ -67,7 +93,13 @@ export default function PortfolioHeader() {
 
         <div className="nav-socials" aria-label="Social profiles">
           {headerSocialLinks.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
               {link.label} <ArrowIcon diagonal />
             </a>
           ))}

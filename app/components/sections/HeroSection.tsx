@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { metrics, profile } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
 
@@ -49,13 +48,7 @@ export default function HeroSection() {
         <div className="portrait-orbit portrait-orbit-one" />
         <div className="portrait-orbit portrait-orbit-two" />
         <div className="portrait-frame">
-          <Image
-            src={profile.portrait}
-            alt={`Illustrated portrait of ${profile.name}`}
-            fill
-            priority
-            sizes="(max-width: 1000px) 74vw, 390px"
-          />
+          <img src={profile.portrait} alt={`Illustrated portrait of ${profile.name}`} />
         </div>
         <span className="portrait-label">React · Angular · Vue</span>
         <span className="availability">

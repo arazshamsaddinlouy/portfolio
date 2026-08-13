@@ -15,11 +15,6 @@ export interface Metric {
   lines: string[];
 }
 
-export interface Signal {
-  label: string;
-  value: string;
-}
-
 export interface SkillGroup {
   title: string;
   items: string[];
@@ -29,6 +24,7 @@ export interface ExperienceItem {
   period: string;
   role: string;
   company: string;
+  logo: string;
   location: string;
   summary: string;
   achievements: string[];
@@ -44,12 +40,6 @@ export interface Project {
   image: string;
   url: string;
   tone: ProjectTone;
-}
-
-export interface Principle {
-  number: string;
-  title: string;
-  description: string;
 }
 
 export interface OpenSourceProject {

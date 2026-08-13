@@ -5,9 +5,7 @@ import type {
   NavigationItem,
   OpenSourceProject,
   PortfolioProfile,
-  Principle,
   Project,
-  Signal,
   SkillGroup,
 } from "../types/portfolio";
 
@@ -32,7 +30,6 @@ export const navigationItems: NavigationItem[] = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "work", label: "Work" },
-  { id: "about", label: "About" },
   { id: "open-source", label: "Open source" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
@@ -42,14 +39,6 @@ export const metrics: Metric[] = [
   { value: "11+", lines: ["Years building", "digital products"] },
   { value: "6", lines: ["Product teams", "and industries"] },
   { value: "2", lines: ["Open-source", "Angular packages"] },
-];
-
-export const signals: Signal[] = [
-  { label: "Experience", value: "11+ years" },
-  { label: "Core stack", value: "React · Angular · Vue" },
-  { label: "Focus", value: "Architecture & performance" },
-  { label: "Based in", value: "Türkiye · UTC+3" },
-  { label: "Availability", value: "Remote & relocation" },
 ];
 
 export const skillGroups: SkillGroup[] = [
@@ -76,6 +65,7 @@ export const experiences: ExperienceItem[] = [
     period: "Dec 2020 — Jul 2026",
     role: "Senior Frontend Engineer",
     company: "Informatics Services Corporation",
+    logo: "/images/companies/isc.jpg",
     location: "Tehran, Iran",
     summary:
       "Delivered enterprise products for banking, clearing, recruitment and internal operations across multiple frontend stacks.",
@@ -90,6 +80,7 @@ export const experiences: ExperienceItem[] = [
     period: "Nov 2019 — Nov 2020",
     role: "Senior Frontend Engineer",
     company: "Sheypoor",
+    logo: "/images/companies/sheypoor.png",
     location: "Tehran, Iran",
     summary:
       "Worked on a large-scale marketplace serving millions of users, with a focus on trusted transactions and frontend performance.",
@@ -104,6 +95,7 @@ export const experiences: ExperienceItem[] = [
     period: "Sep 2018 — Sep 2019",
     role: "Senior Angular / React / Vue Developer",
     company: "Pooya Co.",
+    logo: "/images/companies/pooya.png",
     location: "Tehran, Iran",
     summary:
       "Helped a startup team turn a localized social-product concept into a responsive, map-enabled platform.",
@@ -118,6 +110,7 @@ export const experiences: ExperienceItem[] = [
     period: "Apr 2018 — Sep 2018",
     role: "React Developer",
     company: "Digikala",
+    logo: "/images/companies/digikala.svg",
     location: "Tehran, Iran",
     summary: "Contributed to internal products for the Middle East’s largest e-commerce company.",
     achievements: [
@@ -131,6 +124,7 @@ export const experiences: ExperienceItem[] = [
     period: "Jan 2016 — Jul 2018",
     role: "Angular Developer",
     company: "Telewebion",
+    logo: "/images/companies/telewebion.svg",
     location: "Tehran, Iran",
     summary: "Built and evolved video-on-demand experiences for a high-traffic media platform.",
     achievements: [
@@ -144,6 +138,7 @@ export const experiences: ExperienceItem[] = [
     period: "Jan 2015 — Jan 2016",
     role: "JavaScript Developer",
     company: "GSM",
+    logo: "/images/companies/gsm.png",
     location: "Tehran, Iran",
     summary: "Rebuilt a deprecated publication website into a modern, maintainable frontend.",
     achievements: [
@@ -188,24 +183,6 @@ export const projects: Project[] = [
     image: "/images/logo/ErgoRaffle.png",
     url: "https://ergoraffle.com",
     tone: "slate",
-  },
-];
-
-export const principles: Principle[] = [
-  {
-    number: "01",
-    title: "Clarity first",
-    description: "Make complex workflows feel obvious without hiding their power.",
-  },
-  {
-    number: "02",
-    title: "Built to evolve",
-    description: "Create reusable foundations that support products as they grow.",
-  },
-  {
-    number: "03",
-    title: "Measured quality",
-    description: "Balance performance, accessibility and maintainability from day one.",
   },
 ];
 

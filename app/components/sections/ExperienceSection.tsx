@@ -19,9 +19,14 @@ export default function ExperienceSection() {
               <span>{item.location}</span>
             </aside>
             <div className="experience-role">
-              <p>{item.company}</p>
+              <div className="company-lockup">
+                <span className="company-logo">
+                  <img src={item.logo} alt={`${item.company} logo`} loading="lazy" />
+                </span>
+                <p className="company-name">{item.company}</p>
+              </div>
               <h3>{item.role}</h3>
-              <p>{item.summary}</p>
+              <p className="experience-summary">{item.summary}</p>
               <ul>
                 {item.achievements.map((achievement) => (
                   <li key={achievement}>{achievement}</li>
