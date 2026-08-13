@@ -1,33 +1,101 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Araz Shamsaddinlouy | Senior Front-end Engineer",
-  description:
-    "Senior Front-end Engineer with 11+ years of experience building scalable web applications using React, Angular, Next.js, TypeScript, and modern web technologies.",
-  icons: {
-    icon: "/favicon.ico",
+  metadataBase: new URL("https://araz-portfolio.arazshamsaddinlouy.chatgpt.site"),
+  title: {
+    default: "Araz Shamsaddinlouy — Senior Frontend Engineer",
+    template: "%s — Araz Shamsaddinlouy",
   },
+  description:
+    "Senior Frontend Engineer with 11+ years of experience building scalable, accessible and high-performance products with React, Next.js, Angular and Vue.",
+  keywords: [
+    "Araz Shamsaddinlouy",
+    "Senior Frontend Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "Angular Developer",
+    "Vue Developer",
+    "TypeScript",
+    "Frontend Architecture",
+    "Türkiye",
+  ],
+  authors: [
+    {
+      name: "Araz Shamsaddinlouy",
+      url: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
+    },
+  ],
+  creator: "Araz Shamsaddinlouy",
+  publisher: "Araz Shamsaddinlouy",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "profile",
+    locale: "en_US",
+    url: "/",
+    siteName: "Araz Shamsaddinlouy — Portfolio",
+    title: "Araz Shamsaddinlouy — Senior Frontend Engineer",
+    description:
+      "I build scalable, accessible and high-performance digital products with modern frontend technologies.",
+    images: [
+      {
+        url: "/images/profile.jpg",
+        width: 1254,
+        height: 1254,
+        alt: "Illustrated portrait of Araz Shamsaddinlouy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Araz Shamsaddinlouy — Senior Frontend Engineer",
+    description:
+      "11+ years building thoughtful, scalable and high-performance frontend products.",
+    images: ["/images/profile.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  category: "technology",
+  manifest: "/manifest.webmanifest",
+  other: { "codex-preview": "development" },
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+  },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#1b1e1f",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased">
-        <div className="relative">
-          <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(45,212,191,0.08),transparent_40%)]" />
-          {children}
-        </div>
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        {children}
       </body>
     </html>
   );

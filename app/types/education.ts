@@ -1,8 +1,0 @@
-export interface Education {
-  institution: string;
-  degree: string;
-  field: string;
-  period: string;
-  logo: string;
-  institutionUrl: string;
-}
