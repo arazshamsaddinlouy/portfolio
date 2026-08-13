@@ -4,6 +4,10 @@ import { useEffect } from "react";
 
 export default function ScrollEffects() {
   useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 740px)");
+
+    if (mobileQuery.matches) return;
+
     const elements = Array.from(
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
     );

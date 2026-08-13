@@ -22,7 +22,7 @@ const projects = [
       "A gold and silver trading platform engineered from the ground up with a scalable React architecture and a clear, responsive trading experience.",
     technologies: ["React", "Redux", "TypeScript", "REST APIs"],
     image: "/images/logo/TalaeiShow.svg",
-    url: "https://talaeshow.com",
+    url: "https://talaeshow.ir",
     tone: "bronze",
   },
   {
@@ -51,14 +51,7 @@ const experience = [
       "Modernized HR, payroll and back-office systems with Angular, Vue and Node.js while creating reusable foundations shared across product teams.",
       "Built a full recruitment platform with React, Sass, Node.js and Express, contributed to React Native products and mentored engineers through reviews and technical guidance.",
     ],
-    technologies: [
-      "React",
-      "Angular",
-      "Vue",
-      "TypeScript",
-      "Node.js",
-      "React Native",
-    ],
+    technologies: ["React", "Angular", "Vue", "TypeScript", "Node.js", "React Native"],
   },
   {
     period: "Nov 2019 — Nov 2020",
@@ -72,13 +65,7 @@ const experience = [
       "Improved production performance by optimizing bundle sizes and assets and introducing reliable minification and delivery practices.",
       "Maintained and refactored legacy modules while collaborating with product, backend and QA teams on high-traffic releases.",
     ],
-    technologies: [
-      "JavaScript",
-      "jQuery",
-      "Knockout.js",
-      "SCSS",
-      "Performance",
-    ],
+    technologies: ["JavaScript", "jQuery", "Knockout.js", "SCSS", "Performance"],
   },
   {
     period: "Sep 2018 — Sep 2019",
@@ -141,51 +128,19 @@ const experience = [
 const skillGroups = [
   {
     title: "Frontend engineering",
-    items: [
-      "React",
-      "Next.js",
-      "Angular",
-      "Vue",
-      "Nuxt",
-      "TypeScript",
-      "React Native",
-    ],
+    items: ["React", "Next.js", "Angular", "Vue", "Nuxt", "TypeScript", "React Native"],
   },
   {
     title: "State & interface",
-    items: [
-      "Redux",
-      "Zustand",
-      "NgRx",
-      "Pinia",
-      "RxJS",
-      "Tailwind CSS",
-      "Ant Design",
-    ],
+    items: ["Redux", "Zustand", "NgRx", "Pinia", "RxJS", "Tailwind CSS", "Ant Design"],
   },
   {
     title: "Architecture & quality",
-    items: [
-      "SSR / SSG",
-      "Design systems",
-      "Core Web Vitals",
-      "WCAG",
-      "Jest",
-      "Vitest",
-      "Cypress",
-    ],
+    items: ["SSR / SSG", "Design systems", "Core Web Vitals", "WCAG", "Jest", "Vitest", "Cypress"],
   },
   {
     title: "Backend & delivery",
-    items: [
-      "Node.js",
-      "Express",
-      "NestJS",
-      "PostgreSQL",
-      "Docker",
-      "Azure",
-      "CI/CD",
-    ],
+    items: ["Node.js", "Express", "NestJS", "PostgreSQL", "Docker", "Azure", "CI/CD"],
   },
 ];
 
@@ -218,11 +173,7 @@ export default function Home() {
     jobTitle: "Senior Frontend Engineer",
     description:
       "Senior Frontend Engineer with more than 11 years of experience building scalable web products.",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Antalya",
-      addressCountry: "TR",
-    },
+    address: { "@type": "PostalAddress", addressLocality: "Antalya", addressCountry: "TR" },
     sameAs: [
       "https://linkedin.com/in/araz-shams",
       "https://github.com/arazshamsaddinlouy",
@@ -252,6 +203,13 @@ export default function Home() {
       />
       <ScrollEffects />
       <PortfolioHeader />
+
+      <div className="ambient-elements" aria-hidden="true">
+        <span className="ambient-ring ambient-ring-one" />
+        <span className="ambient-ring ambient-ring-two" />
+        <span className="ambient-dot ambient-dot-one" />
+        <span className="ambient-dot ambient-dot-two" />
+      </div>
 
       <main id="top">
         <section className="hero shell" aria-labelledby="hero-title">
@@ -283,35 +241,20 @@ export default function Home() {
             <dl className="metrics" aria-label="Professional highlights">
               <div>
                 <dt>11+</dt>
-                <dd>
-                  Years building
-                  <br />
-                  digital products
-                </dd>
+                <dd>Years building<br />digital products</dd>
               </div>
               <div>
                 <dt>6</dt>
-                <dd>
-                  Product teams
-                  <br />
-                  and industries
-                </dd>
+                <dd>Product teams<br />and industries</dd>
               </div>
               <div>
                 <dt>2</dt>
-                <dd>
-                  Open-source
-                  <br />
-                  Angular packages
-                </dd>
+                <dd>Open-source<br />Angular packages</dd>
               </div>
             </dl>
           </div>
 
-          <div
-            className="portrait-composition"
-            aria-label="Portrait of Araz Shamsaddinlouy"
-          >
+          <div className="portrait-composition" aria-label="Portrait of Araz Shamsaddinlouy">
             <div className="portrait-orbit portrait-orbit-one" />
             <div className="portrait-orbit portrait-orbit-two" />
             <div className="portrait-frame">
@@ -324,9 +267,7 @@ export default function Home() {
               />
             </div>
             <span className="portrait-label">React · Angular · Vue</span>
-            <span className="availability">
-              <i /> Open to opportunities
-            </span>
+            <span className="availability"><i /> Open to opportunities</span>
           </div>
         </section>
 
@@ -348,17 +289,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          className="expertise section"
-          id="skills"
-          aria-labelledby="skills-title"
-        >
+        <section className="expertise section" id="skills" aria-labelledby="skills-title">
           <div className="shell">
             <div className="expertise-intro" data-reveal>
               <p className="kicker">Skills</p>
-              <h2 id="skills-title">
-                Broad enough to see the system. Deep where it matters.
-              </h2>
+              <h2 id="skills-title">Broad enough to see the system. Deep where it matters.</h2>
             </div>
             <div className="skill-groups">
               {skillGroups.map((group, index) => (
@@ -366,9 +301,7 @@ export default function Home() {
                   <span>0{index + 1}</span>
                   <h3>{group.title}</h3>
                   <ul>
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
+                    {group.items.map((item) => <li key={item}>{item}</li>)}
                   </ul>
                 </article>
               ))}
@@ -383,9 +316,7 @@ export default function Home() {
         >
           <div className="section-heading experience-heading" data-reveal>
             <p className="kicker">Experience</p>
-            <h2 id="experience-title">
-              A decade of shipping, learning and leading.
-            </h2>
+            <h2 id="experience-title">A decade of shipping, learning and leading.</h2>
             <p>
               Detailed product work across fintech, marketplaces, media, real
               estate and enterprise systems.
@@ -411,10 +342,7 @@ export default function Home() {
                       <li key={achievement}>{achievement}</li>
                     ))}
                   </ul>
-                  <div
-                    className="technology-list"
-                    aria-label={`${item.company} technologies`}
-                  >
+                  <div className="technology-list" aria-label={`${item.company} technologies`}>
                     {item.technologies.map((technology) => (
                       <span key={technology}>{technology}</span>
                     ))}
@@ -425,20 +353,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          className="work shell section"
-          id="work"
-          aria-labelledby="work-title"
-        >
+        <section className="work shell section" id="work" aria-labelledby="work-title">
           <div className="section-heading" data-reveal>
             <p className="kicker">Selected work</p>
-            <h2 id="work-title">
-              Products made for real people and real scale.
-            </h2>
-            <p>
-              From AI-powered property discovery to high-trust financial
-              experiences.
-            </p>
+            <h2 id="work-title">Products made for real people and real scale.</h2>
+            <p>From AI-powered property discovery to high-trust financial experiences.</p>
           </div>
           <div className="project-list">
             {projects.map((project) => (
@@ -479,11 +398,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section
-          className="about-preview section"
-          id="about"
-          aria-labelledby="about-title"
-        >
+        <section className="about-preview section" id="about" aria-labelledby="about-title">
           <div className="shell about-grid" data-reveal>
             <p className="kicker">How I work</p>
             <div>
@@ -494,30 +409,9 @@ export default function Home() {
                 codebase that remains easy to change.
               </p>
               <div className="principles">
-                <div>
-                  <span>01</span>
-                  <h3>Clarity first</h3>
-                  <p>
-                    Make complex workflows feel obvious without hiding their
-                    power.
-                  </p>
-                </div>
-                <div>
-                  <span>02</span>
-                  <h3>Built to evolve</h3>
-                  <p>
-                    Create reusable foundations that support products as they
-                    grow.
-                  </p>
-                </div>
-                <div>
-                  <span>03</span>
-                  <h3>Measured quality</h3>
-                  <p>
-                    Balance performance, accessibility and maintainability from
-                    day one.
-                  </p>
-                </div>
+                <div><span>01</span><h3>Clarity first</h3><p>Make complex workflows feel obvious without hiding their power.</p></div>
+                <div><span>02</span><h3>Built to evolve</h3><p>Create reusable foundations that support products as they grow.</p></div>
+                <div><span>03</span><h3>Measured quality</h3><p>Balance performance, accessibility and maintainability from day one.</p></div>
               </div>
             </div>
           </div>
@@ -533,10 +427,7 @@ export default function Home() {
               <p className="kicker">Open source</p>
               <h2 id="oss-title">Small tools, built to be useful.</h2>
             </div>
-            <p>
-              Packages created from real frontend needs and maintained for the
-              Angular community.
-            </p>
+            <p>Packages created from real frontend needs and maintained for the Angular community.</p>
           </div>
           <div className="oss-grid">
             <article className="oss-card" data-reveal>
@@ -548,20 +439,8 @@ export default function Home() {
                 customization and a clean Angular API.
               </p>
               <div>
-                <a
-                  href="https://github.com/arazshamsaddinlouy/ngx-persian-datepicker"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub <Arrow diagonal />
-                </a>
-                <a
-                  href="https://www.npmjs.com/package/ngx-angular-datepicker"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  npm <Arrow diagonal />
-                </a>
+                <a href="https://github.com/arazshamsaddinlouy/ngx-persian-datepicker" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
+                <a href="https://www.npmjs.com/package/ngx-angular-datepicker" target="_blank" rel="noreferrer">npm <Arrow diagonal /></a>
               </div>
             </article>
             <article className="oss-card accent" data-reveal>
@@ -573,20 +452,8 @@ export default function Home() {
                 controls and a straightforward integration surface.
               </p>
               <div>
-                <a
-                  href="https://github.com/arazshamsaddinlouy/audio-player"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub <Arrow diagonal />
-                </a>
-                <a
-                  href="https://www.npmjs.com/package/ngx-music-audio-player"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  npm <Arrow diagonal />
-                </a>
+                <a href="https://github.com/arazshamsaddinlouy/audio-player" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a>
+                <a href="https://www.npmjs.com/package/ngx-music-audio-player" target="_blank" rel="noreferrer">npm <Arrow diagonal /></a>
               </div>
             </article>
           </div>
@@ -602,25 +469,14 @@ export default function Home() {
           <div>
             <p className="education-date">2004 — 2009</p>
             <h2 id="education-title">Master of Engineering</h2>
-            <p>
-              Electronic &amp; Electrical Engineering · University of Birmingham
-            </p>
+            <p>Electronic &amp; Electrical Engineering · University of Birmingham</p>
           </div>
-          <a
-            href="https://www.birmingham.ac.uk"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Visit University of Birmingham website"
-          >
+          <a href="https://www.birmingham.ac.uk" target="_blank" rel="noreferrer" aria-label="Visit University of Birmingham website">
             <Arrow diagonal />
           </a>
         </section>
 
-        <section
-          className="contact-wrap shell"
-          id="contact"
-          aria-labelledby="contact-title"
-        >
+        <section className="contact-wrap shell" id="contact" aria-labelledby="contact-title">
           <div className="contact-panel" data-reveal>
             <p className="kicker">Start a conversation</p>
             <h2 id="contact-title">Have a complex frontend problem?</h2>
@@ -628,36 +484,15 @@ export default function Home() {
               I’m based in Türkiye and open to senior frontend roles, remote
               collaborations and products worth caring about.
             </p>
-            <a
-              className="button contact-button"
-              href="mailto:araz.shamsaddin@gmail.com"
-            >
+            <a className="button contact-button" href="mailto:araz.shamsaddin@gmail.com">
               araz.shamsaddin@gmail.com <Arrow diagonal />
             </a>
             <div className="contact-meta">
               <span>Antalya, Türkiye · UTC+3</span>
               <div>
-                <a
-                  href="https://linkedin.com/in/araz-shams"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  LinkedIn
-                </a>
-                <a
-                  href="https://github.com/arazshamsaddinlouy"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub
-                </a>
-                <a
-                  href="https://stackoverflow.com/users/4877606/araz-shamsaddinlouy"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Stack Overflow
-                </a>
+                <a href="https://linkedin.com/in/araz-shams" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com/arazshamsaddinlouy" target="_blank" rel="noreferrer">GitHub</a>
+                <a href="https://stackoverflow.com/users/4877606/araz-shamsaddinlouy" target="_blank" rel="noreferrer">Stack Overflow</a>
               </div>
             </div>
           </div>
