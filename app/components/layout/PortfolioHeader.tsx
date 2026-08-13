@@ -1,22 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const sections = [
-  { id: "skills", label: "Skills" },
-  { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
-  { id: "about", label: "About" },
-  { id: "open-source", label: "Open source" },
-  { id: "education", label: "Education" },
-  { id: "contact", label: "Contact" },
-];
-
-const ExternalArrow = () => (
-  <svg viewBox="0 0 20 20" aria-hidden="true">
-    <path d="M5 15 15 5m-8 0h8v8" />
-  </svg>
-);
+import { navigationItems, profile } from "../../data/portfolio";
+import ArrowIcon from "../common/ArrowIcon";
 
 export default function PortfolioHeader() {
   const [activeSection, setActiveSection] = useState("");
@@ -30,7 +16,7 @@ export default function PortfolioHeader() {
         const marker = window.scrollY + 190;
         let current = "";
 
-        for (const section of sections) {
+        for (const section of navigationItems) {
           const element = document.getElementById(section.id);
           if (element && element.offsetTop <= marker) current = section.id;
         }
@@ -57,18 +43,20 @@ export default function PortfolioHeader() {
     };
   }, []);
 
+  const headerSocialLinks = profile.socialLinks.filter(
+    (link) => link.label === "LinkedIn" || link.label === "GitHub",
+  );
+
   return (
     <header className="site-header">
       <nav aria-label="Primary navigation">
         <div className="nav-sections">
-          {sections.map((section) => (
+          {navigationItems.map((section) => (
             <a
               key={section.id}
               href={`#${section.id}`}
               className={activeSection === section.id ? "active" : undefined}
-              aria-current={
-                activeSection === section.id ? "location" : undefined
-              }
+              aria-current={activeSection === section.id ? "location" : undefined}
             >
               <span>{section.label}</span>
             </a>
@@ -78,25 +66,16 @@ export default function PortfolioHeader() {
         <span className="nav-divider" aria-hidden="true" />
 
         <div className="nav-socials" aria-label="Social profiles">
-          <a
-            href="https://linkedin.com/in/araz-shams"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn <ExternalArrow />
-          </a>
-          <a
-            href="https://github.com/arazshamsaddinlouy"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <ExternalArrow />
-          </a>
+          {headerSocialLinks.map((link) => (
+            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+              {link.label} <ArrowIcon diagonal />
+            </a>
+          ))}
         </div>
       </nav>
 
-      <a className="header-contact" href="mailto:araz.shamsaddin@gmail.com">
-        Let&apos;s talk <ExternalArrow />
+      <a className="header-contact" href={`mailto:${profile.email}`}>
+        Let&apos;s talk <ArrowIcon diagonal />
       </a>
     </header>
   );

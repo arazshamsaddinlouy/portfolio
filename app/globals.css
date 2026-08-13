@@ -1028,19 +1028,34 @@ svg {
 .oss-card a:hover { color: var(--lime); }
 
 .education {
+  position: relative;
   display: grid;
   grid-template-columns: .42fr 1.48fr auto;
   gap: 90px;
   align-items: center;
-  padding-block: 66px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  transition: background .3s ease, padding-inline .3s ease, border-color .3s ease;
+  padding: 66px 24px;
+  border: 1px solid transparent;
+  border-top-color: var(--line);
+  border-bottom-color: var(--line);
+  border-radius: 20px;
+  background: transparent;
+  transition:
+    opacity 1.05s cubic-bezier(.22, 1, .36, 1),
+    transform .4s cubic-bezier(.22, 1, .36, 1),
+    background-color .35s ease,
+    border-color .35s ease,
+    box-shadow .4s ease;
 }
-.education:hover {
-  padding-inline: 24px;
-  border-color: rgba(186, 240, 138, .28);
-  background: rgba(255, 255, 255, .03);
+.reveal-ready .education[data-reveal] {
+  transition:
+    opacity 1.05s cubic-bezier(.22, 1, .36, 1),
+    transform .4s cubic-bezier(.22, 1, .36, 1),
+    background-color .35s ease,
+    border-color .35s ease,
+    box-shadow .4s ease;
+}
+.education-content {
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
 }
 .education-date {
   margin: 0 0 10px;
@@ -1051,23 +1066,49 @@ svg {
   margin: 0;
   font-size: 28px;
   letter-spacing: -.04em;
+  transition: color .3s ease;
 }
-.education div > p:last-child {
+.education-content > p:last-child {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 14px;
+  line-height: 1.7;
 }
-.education > a {
+.education-link {
   display: grid;
   place-items: center;
   width: 48px;
   height: 48px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  transition: background .2s ease, color .2s ease;
+  transition:
+    color .3s ease,
+    background-color .3s ease,
+    border-color .3s ease,
+    transform .4s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .3s ease;
 }
-.education > a:hover { background: var(--lime); color: #101510; }
-.education > a:hover svg { transform: translate(2px, -2px); }
+.education-link svg {
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .education:hover {
+    transform: translateY(-5px);
+    border-color: rgba(186, 240, 138, .25);
+    background: rgba(255, 255, 255, .035);
+    box-shadow: 0 22px 55px rgba(0, 0, 0, .14);
+  }
+  .education:hover .education-content { transform: translateX(6px); }
+  .education:hover h2 { color: var(--lime); }
+  .education-link:hover {
+    color: #101510;
+    border-color: var(--lime);
+    background: var(--lime);
+    transform: translateY(-3px) rotate(3deg);
+    box-shadow: 0 12px 28px rgba(186, 240, 138, .16);
+  }
+  .education-link:hover svg { transform: translate(2px, -2px); }
+}
 
 .contact-wrap { padding-block: 120px 28px; }
 .contact-panel {
@@ -1322,7 +1363,14 @@ svg {
   }
   .oss-grid { grid-template-columns: 1fr; }
   .oss-card { min-height: 380px; padding: 30px; }
-  .education { grid-template-columns: 1fr auto; gap: 18px; }
+  .education {
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+    padding: 52px 0;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
   .education > .kicker { grid-column: 1 / -1; }
   .contact-wrap { padding-top: 86px; }
   .contact-panel { padding: 42px 25px 30px; border-radius: 24px; }
