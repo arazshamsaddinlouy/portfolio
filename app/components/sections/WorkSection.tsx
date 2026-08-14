@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { projects } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
 
@@ -15,13 +14,7 @@ export default function WorkSection() {
           <article className="project" key={project.name} data-reveal>
             <div className={`project-visual ${project.tone}`}>
               <span className="project-number">{project.number}</span>
-              <Image
-                src={project.image}
-                alt=""
-                width={190}
-                height={90}
-                className="project-logo"
-              />
+              <img src={project.image} alt="" className="project-logo" />
               <span className="project-type">{project.type}</span>
             </div>
             <div className="project-copy">

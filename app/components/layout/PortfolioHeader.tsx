@@ -44,9 +44,6 @@ export default function PortfolioHeader() {
     };
   }, []);
 
-  const headerSocialLinks = profile.socialLinks.filter(
-    (link) => link.label === "LinkedIn" || link.label === "GitHub",
-  );
   const activeLabel =
     navigationItems.find((section) => section.id === activeSection)?.label ??
     "Portfolio";
@@ -89,21 +86,6 @@ export default function PortfolioHeader() {
           ))}
         </div>
 
-        <span className="nav-divider" aria-hidden="true" />
-
-        <div className="nav-socials" aria-label="Social profiles">
-          {headerSocialLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              {link.label} <ArrowIcon diagonal />
-            </a>
-          ))}
-        </div>
       </nav>
 
       <a className="header-contact" href={`mailto:${profile.email}`}>

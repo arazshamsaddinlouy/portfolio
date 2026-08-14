@@ -56,6 +56,7 @@ export interface Education {
   degree: string;
   field: string;
   university: string;
+  logo: string;
   url: string;
 }
 

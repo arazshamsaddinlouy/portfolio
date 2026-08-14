@@ -9,7 +9,15 @@ export default function EducationSection() {
       aria-labelledby="education-title"
       data-reveal
     >
-      <p className="kicker">Education</p>
+      <div className="education-brand">
+        <p className="kicker">Education</p>
+        <img
+          src={education.logo}
+          alt={`${education.university} logo`}
+          width="540"
+          height="126"
+        />
+      </div>
       <div className="education-content">
         <p className="education-date">{education.period}</p>
         <h2 id="education-title">{education.degree}</h2>

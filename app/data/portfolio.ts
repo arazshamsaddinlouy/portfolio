@@ -15,7 +15,7 @@ export const profile: PortfolioProfile = {
   location: "Antalya, Türkiye",
   timezone: "UTC+3",
   email: "araz.shamsaddin@gmail.com",
-  portrait: "/images/profile.jpg",
+  portrait: "/images/profile-v3-stylized.webp",
   socialLinks: [
     { label: "LinkedIn", href: "https://linkedin.com/in/araz-shams" },
     { label: "GitHub", href: "https://github.com/arazshamsaddinlouy" },
@@ -217,6 +217,7 @@ export const education: Education = {
   degree: "Master of Engineering",
   field: "Electronic & Electrical Engineering",
   university: "University of Birmingham",
+  logo: "/images/university-birmingham-logo.png",
   url: "https://www.birmingham.ac.uk",
 };
 
@@ -225,7 +226,8 @@ export const personSchema = {
   "@type": "Person",
   name: profile.name,
   url: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
-  image: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site/images/profile.jpg",
+  image:
+    "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site/images/profile-v3-stylized.webp",
   jobTitle: profile.role,
   description:
     "Senior Frontend Engineer with more than 11 years of experience building scalable web products.",

@@ -50,10 +50,10 @@ export const metadata: Metadata = {
       "I build scalable, accessible and high-performance digital products with modern frontend technologies.",
     images: [
       {
-        url: "/images/profile.jpg",
-        width: 1254,
-        height: 1254,
-        alt: "Illustrated portrait of Araz Shamsaddinlouy",
+        url: "/images/profile-v3-stylized.webp",
+        width: 1106,
+        height: 1422,
+        alt: "Stylized professional portrait of Araz Shamsaddinlouy",
       },
     ],
   },
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "Araz Shamsaddinlouy — Senior Frontend Engineer",
     description:
       "11+ years building thoughtful, scalable and high-performance frontend products.",
-    images: ["/images/profile.jpg"],
+    images: ["/images/profile-v3-stylized.webp"],
   },
   robots: {
     index: true,
