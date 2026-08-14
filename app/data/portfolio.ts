@@ -44,19 +44,51 @@ export const metrics: Metric[] = [
 export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend engineering",
-    items: ["React", "Next.js", "Angular", "Vue", "Nuxt", "TypeScript", "React Native"],
+    items: [
+      "React",
+      "Next.js",
+      "Angular",
+      "Vue",
+      "Nuxt",
+      "TypeScript",
+      "React Native",
+    ],
   },
   {
     title: "State & interface",
-    items: ["Redux", "Zustand", "NgRx", "Pinia", "RxJS", "Tailwind CSS", "Ant Design"],
+    items: [
+      "Redux",
+      "Zustand",
+      "NgRx",
+      "Pinia",
+      "RxJS",
+      "Tailwind CSS",
+      "Ant Design",
+    ],
   },
   {
     title: "Architecture & quality",
-    items: ["SSR / SSG", "Design systems", "Core Web Vitals", "WCAG", "Jest", "Vitest", "Cypress"],
+    items: [
+      "SSR / SSG",
+      "Design systems",
+      "Core Web Vitals",
+      "WCAG",
+      "Jest",
+      "Vitest",
+      "Cypress",
+    ],
   },
   {
     title: "Backend & delivery",
-    items: ["Node.js", "Express", "NestJS", "PostgreSQL", "Docker", "Azure", "CI/CD"],
+    items: [
+      "Node.js",
+      "Express",
+      "NestJS",
+      "PostgreSQL",
+      "Docker",
+      "Azure",
+      "CI/CD",
+    ],
   },
 ];
 
@@ -74,7 +106,14 @@ export const experiences: ExperienceItem[] = [
       "Modernized HR, payroll and back-office systems with Angular, Vue and Node.js while creating reusable foundations shared across product teams.",
       "Built a full recruitment platform with React, Sass, Node.js and Express, contributed to React Native products and mentored engineers through reviews and technical guidance.",
     ],
-    technologies: ["React", "Angular", "Vue", "TypeScript", "Node.js", "React Native"],
+    technologies: [
+      "React",
+      "Angular",
+      "Vue",
+      "TypeScript",
+      "Node.js",
+      "React Native",
+    ],
   },
   {
     period: "Nov 2019 — Nov 2020",
@@ -89,7 +128,13 @@ export const experiences: ExperienceItem[] = [
       "Improved production performance by optimizing bundle sizes and assets and introducing reliable minification and delivery practices.",
       "Maintained and refactored legacy modules while collaborating with product, backend and QA teams on high-traffic releases.",
     ],
-    technologies: ["JavaScript", "jQuery", "Knockout.js", "SCSS", "Performance"],
+    technologies: [
+      "JavaScript",
+      "jQuery",
+      "Knockout.js",
+      "SCSS",
+      "Performance",
+    ],
   },
   {
     period: "Sep 2018 — Sep 2019",
@@ -112,7 +157,8 @@ export const experiences: ExperienceItem[] = [
     company: "Digikala",
     logo: "/images/companies/digikala.svg",
     location: "Tehran, Iran",
-    summary: "Contributed to internal products for the Middle East’s largest e-commerce company.",
+    summary:
+      "Contributed to internal products for the Middle East’s largest e-commerce company.",
     achievements: [
       "Helped the frontend team rewrite search experiences used across a large and complex e-commerce ecosystem.",
       "Built a React financial dashboard that converted large spreadsheet workflows into a structured digital process.",
@@ -126,7 +172,8 @@ export const experiences: ExperienceItem[] = [
     company: "Telewebion",
     logo: "/images/companies/telewebion.svg",
     location: "Tehran, Iran",
-    summary: "Built and evolved video-on-demand experiences for a high-traffic media platform.",
+    summary:
+      "Built and evolved video-on-demand experiences for a high-traffic media platform.",
     achievements: [
       "Developed recommendation streams, featured-video sliders and reusable VOD modules with AngularJS.",
       "Migrated legacy AngularJS experiences to Angular with server-side rendering, improving SEO, maintainability and perceived performance.",
@@ -140,7 +187,8 @@ export const experiences: ExperienceItem[] = [
     company: "GSM",
     logo: "/images/companies/gsm.png",
     location: "Tehran, Iran",
-    summary: "Rebuilt a deprecated publication website into a modern, maintainable frontend.",
+    summary:
+      "Rebuilt a deprecated publication website into a modern, maintainable frontend.",
     achievements: [
       "Converted the legacy website into a new responsive experience using JavaScript, jQuery, HTML5 and CSS3.",
       "Created reusable interface elements and integrated frontend pages with existing content and backend services.",
@@ -170,7 +218,7 @@ export const projects: Project[] = [
       "A gold and silver trading platform engineered from the ground up with a scalable React architecture and a clear, responsive trading experience.",
     technologies: ["React", "Redux", "TypeScript", "REST APIs"],
     image: "/images/logo/TalaeiShow.svg",
-    url: "https://talaeshow.ir",
+    url: "https://talaeshow.com",
     tone: "bronze",
   },
   {
@@ -194,8 +242,14 @@ export const openSourceProjects: OpenSourceProject[] = [
     description:
       "A modern Persian (Jalali) datepicker with localization, theme customization and a clean Angular API.",
     links: [
-      { label: "GitHub", href: "https://github.com/arazshamsaddinlouy/ngx-persian-datepicker" },
-      { label: "npm", href: "https://www.npmjs.com/package/ngx-angular-datepicker" },
+      {
+        label: "GitHub",
+        href: "https://github.com/arazshamsaddinlouy/ngx-persian-datepicker",
+      },
+      {
+        label: "npm",
+        href: "https://www.npmjs.com/package/ngx-angular-datepicker",
+      },
     ],
   },
   {
@@ -206,8 +260,14 @@ export const openSourceProjects: OpenSourceProject[] = [
       "A responsive audio player with playlists, familiar playback controls and a straightforward integration surface.",
     accent: true,
     links: [
-      { label: "GitHub", href: "https://github.com/arazshamsaddinlouy/audio-player" },
-      { label: "npm", href: "https://www.npmjs.com/package/ngx-music-audio-player" },
+      {
+        label: "GitHub",
+        href: "https://github.com/arazshamsaddinlouy/audio-player",
+      },
+      {
+        label: "npm",
+        href: "https://www.npmjs.com/package/ngx-music-audio-player",
+      },
     ],
   },
 ];
