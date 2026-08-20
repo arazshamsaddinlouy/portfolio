@@ -13,7 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://araz-portfolio.arazshamsaddinlouy.chatgpt.site"),
+  metadataBase: new URL(
+    "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
+  ),
   title: {
     default: "Araz Shamsaddinlouy — Senior Frontend Engineer",
     template: "%s — Araz Shamsaddinlouy",
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
       "I build scalable, accessible and high-performance digital products with modern frontend technologies.",
     images: [
       {
-        url: "/images/profile-v3-stylized.webp",
+        url: "/images/profile.png",
         width: 1106,
         height: 1422,
         alt: "Stylized professional portrait of Araz Shamsaddinlouy",
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
     title: "Araz Shamsaddinlouy — Senior Frontend Engineer",
     description:
       "11+ years building thoughtful, scalable and high-performance frontend products.",
-    images: ["/images/profile-v3-stylized.webp"],
+    images: ["/images/profile.png"],
   },
   robots: {
     index: true,

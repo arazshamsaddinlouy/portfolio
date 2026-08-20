@@ -15,7 +15,7 @@ export const profile: PortfolioProfile = {
   location: "Antalya, Türkiye",
   timezone: "UTC+3",
   email: "araz.shamsaddin@gmail.com",
-  portrait: "/images/profile-v3-stylized.webp",
+  portrait: "/images/profile.png",
   socialLinks: [
     { label: "LinkedIn", href: "https://linkedin.com/in/araz-shams" },
     { label: "GitHub", href: "https://github.com/arazshamsaddinlouy" },
@@ -287,7 +287,7 @@ export const personSchema = {
   name: profile.name,
   url: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
   image:
-    "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site/images/profile-v3-stylized.webp",
+    "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site/images/profile.png",
   jobTitle: profile.role,
   description:
     "Senior Frontend Engineer with more than 11 years of experience building scalable web products.",
