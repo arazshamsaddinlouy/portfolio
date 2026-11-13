@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
+    "https://arazshams.vercel.app",
   ),
   title: {
-    default: "Araz Shamsaddinlouy — Senior Frontend Engineer",
+    default: "Araz Shamsaddinlouy — Senior Software Engineer | Frontend-Focused",
     template: "%s — Araz Shamsaddinlouy",
   },
   description:
-    "Senior Frontend Engineer with 11+ years of experience building scalable, accessible and high-performance products with React, Next.js, Angular and Vue.",
+    "Senior Software Engineer with 11+ years of experience building scalable, accessible and high-performance products with React, Next.js, Angular and Vue.",
   keywords: [
     "Araz Shamsaddinlouy",
-    "Senior Frontend Engineer",
+    "Senior Software Engineer | Frontend-Focused",
     "React Developer",
     "Next.js Developer",
     "Angular Developer",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Araz Shamsaddinlouy",
-      url: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
+      url: "https://arazshams.vercel.app",
     },
   ],
   creator: "Araz Shamsaddinlouy",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Araz Shamsaddinlouy — Portfolio",
-    title: "Araz Shamsaddinlouy — Senior Frontend Engineer",
+    title: "Araz Shamsaddinlouy — Senior Software Engineer | Frontend-Focused",
     description:
       "I build scalable, accessible and high-performance digital products with modern frontend technologies.",
     images: [
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Araz Shamsaddinlouy — Senior Frontend Engineer",
+    title: "Araz Shamsaddinlouy — Senior Software Engineer | Frontend-Focused",
     description:
       "11+ years building thoughtful, scalable and high-performance frontend products.",
     images: ["/images/profile.png"],
@@ -87,8 +87,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#1b1e1f",
+  colorScheme: "light",
+  themeColor: "#f5f4f0",
 };
 
 export default function RootLayout({

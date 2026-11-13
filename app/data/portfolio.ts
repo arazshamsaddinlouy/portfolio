@@ -11,7 +11,7 @@ import type {
 
 export const profile: PortfolioProfile = {
   name: "Araz Shamsaddinlouy",
-  role: "Senior Frontend Engineer",
+  role: "Senior Software Engineer · Frontend-Focused",
   location: "Antalya, Türkiye",
   timezone: "UTC+3",
   email: "araz.shamsaddin@gmail.com",
@@ -37,7 +37,7 @@ export const navigationItems: NavigationItem[] = [
 
 export const metrics: Metric[] = [
   { value: "11+", lines: ["Years building", "digital products"] },
-  { value: "6", lines: ["Product teams", "and industries"] },
+  { value: "4", lines: ["Core frontend", "ecosystems"] },
   { value: "2", lines: ["Open-source", "Angular packages"] },
 ];
 
@@ -93,6 +93,21 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const experiences: ExperienceItem[] = [
+  {
+    period: "Oct 2026 — Present",
+    role: "Frontend Developer (Nuxt)",
+    company: "A-GOS",
+    logo: "",
+    location: "Remote",
+    summary:
+      "Engineering frontend workflows for an autonomous maritime procurement and victualling platform.",
+    achievements: [
+      "Developed stock overview, stock count and initial ROB workflows with Nuxt, Vue 3 and TypeScript, including server-side sorting and pagination.",
+      "Implemented deviation confirmation flows for stock counts with per-item explanations, validation and reliable save handling.",
+      "Improved weekly menu interactions and reusable UI patterns while refactoring service integrations with Orval-generated API clients and maintaining Vitest coverage.",
+    ],
+    technologies: ["Nuxt", "Vue 3", "TypeScript", "Tailwind CSS", "Orval", "Vitest"],
+  },
   {
     period: "Dec 2020 — Jul 2026",
     role: "Senior Frontend Engineer",
@@ -201,36 +216,91 @@ export const experiences: ExperienceItem[] = [
 export const projects: Project[] = [
   {
     number: "01",
-    name: "ProptIQ",
-    type: "AI real estate platform",
+    name: "A-GOS",
+    type: "Maritime · Autonomous procurement",
+    description: "Nuxt-based ship provisioning interfaces spanning stock counts, inventory, weekly menus and robust API-driven workflows.",
+    technologies: ["Nuxt", "Vue 3", "TypeScript", "Orval"],
+    image: "",
+    url: "https://a-gos.com/",
+    tone: "forest",
+    monogram: "A·GOS",
+    visualLabel: "MARITIME / PROCUREMENT",
+  },
+  {
+    number: "02",
+    name: "Niwan · Loculus Wallet",
+    type: "Fintech · Digital wallet",
     description:
-      "An AI-powered property experience that helps buyers and investors evaluate Australian real estate by budget, preferences and long-term goals.",
+      "Building responsive Flutter wallet experiences across mobile, tablet and desktop, including authentication and account flows with automated tests.",
+    technologies: ["Flutter", "Dart", "Responsive UI", "Testing"],
+    image: "",
+    tone: "violet",
+    monogram: "NW",
+    visualLabel: "WALLET / INTERFACE",
+  },
+  {
+    number: "03",
+    name: "Kourosh Mall",
+    type: "Commerce · Admin platform",
+    description:
+      "Developing a React administration platform with reusable RTL interfaces, catalog workflows and management dashboards.",
+    technologies: ["React", "TypeScript", "Ant Design", "Tailwind CSS"],
+    image: "",
+    tone: "blue",
+    monogram: "KM",
+    visualLabel: "COMMERCE / SYSTEMS",
+  },
+  {
+    number: "04",
+    name: "Dealy.ir",
+    type: "E-commerce · Merchant tools",
+    description:
+      "Implementing store management interfaces, searchable data tables and consistent Persian RTL interactions for an e-commerce admin platform.",
+    technologies: ["React", "TypeScript", "RTL", "REST APIs"],
+    image: "",
+    url: "https://dealy.ir",
+    tone: "coral",
+    monogram: "D.",
+    visualLabel: "MERCHANT / EXPERIENCE",
+  },
+  {
+    number: "05",
+    name: "ProptIQ",
+    type: "Proptech · AI real estate",
+    description:
+      "An AI-powered property experience helping buyers and investors explore Australian real estate with a responsive Angular application.",
     technologies: ["Angular", "TypeScript", "SSR", "RxJS"],
     image: "/images/logo/ProptIQ.svg",
     url: "https://dev.proptiq.com.au",
     tone: "forest",
+    monogram: "P",
+    visualLabel: "PROPERTY / INTELLIGENCE",
   },
   {
-    number: "02",
+    number: "06",
     name: "TalaeShow",
-    type: "Precious metals trading",
+    type: "Fintech · Precious metals",
     description:
-      "A gold and silver trading platform engineered from the ground up with a scalable React architecture and a clear, responsive trading experience.",
-    technologies: ["React", "Redux", "TypeScript", "REST APIs"],
+      "A responsive gold and silver trading experience developed with React, TypeScript and API integrations.",
+    technologies: ["React", "TypeScript", "Vite", "REST APIs"],
     image: "/images/logo/TalaeiShow.svg",
     url: "https://talaeshow.com",
     tone: "bronze",
+    monogram: "TS",
+    visualLabel: "TRADING / INTERFACE",
   },
   {
-    number: "03",
+    number: "07",
     name: "Ergo Raffle",
-    type: "Crowdfunding & raffle",
+    type: "Web platform · Crowdfunding",
     description:
-      "A modern crowdfunding and raffle product with responsive interfaces, real-time workflows and reliable backend integrations.",
-    technologies: ["React", "JavaScript", "SCSS", "REST APIs"],
+      "A responsive crowdfunding platform with React, SCSS and REST API integration.",
+    technologies: ["React", "SCSS", "REST APIs"],
     image: "/images/logo/ErgoRaffle.png",
     url: "https://ergoraffle.com",
     tone: "slate",
+    monogram: "ER",
+    visualLabel: "COMMUNITY / PLATFORM",
   },
 ];
 
@@ -285,12 +355,12 @@ export const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  url: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
+  url: "https://arazshams.vercel.app",
   image:
-    "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site/images/profile.png",
+    "https://arazshams.vercel.app/images/profile.png",
   jobTitle: profile.role,
   description:
-    "Senior Frontend Engineer with more than 11 years of experience building scalable web products.",
+    "Senior Software Engineer specializing in frontend architecture, with 11+ years building scalable web and cross-platform products.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Antalya",

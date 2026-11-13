@@ -1,4 +1,3 @@
-import AmbientElements from "./components/common/AmbientElements";
 import ScrollEffects from "./components/common/ScrollEffects";
 import PortfolioFooter from "./components/layout/PortfolioFooter";
 import PortfolioHeader from "./components/layout/PortfolioHeader";
@@ -20,7 +19,6 @@ export default function Home() {
       />
       <ScrollEffects />
       <PortfolioHeader />
-      <AmbientElements />
 
       <main id="top">
         <HeroSection />

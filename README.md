@@ -1,26 +1,26 @@
-# Araz Shamsaddinlouy — Portfolio
+# Araz Shamsaddinlouy — Portfolio (2026 redesign)
 
-Dark, responsive portfolio built with Next.js App Router, TypeScript and Tailwind CSS.
+Next.js 15 App Router + TypeScript + Tailwind CSS 4 + Motion for React.
 
-## Run locally
+## Run
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-## Production build
+## Validate
 
 ```bash
+npm run typecheck
+npm run lint
 npm run build
-npm start
 ```
 
-## Customize
+## Notes
 
-- Main content: `app/page.tsx`
-- Theme and responsive styles: `app/globals.css`
-- SEO metadata: `app/layout.tsx`
-- Public assets: `public/`
+- A-GOS official website: https://a-gos.com/. Its listing uses a typographic A·GOS wordmark, **not a copied official logo**, since a verifiable logo asset was not available. To use the exact official brand image, place the authorized image under `public/images/companies/` and update `app/data/portfolio.ts`.
+- The hero includes a lightweight interactive CSS 3D object with Motion spring-driven pointer tilt; no heavy WebGL rendering or remote animation asset required.
+- Mouse parallax is optional; `prefers-reduced-motion` is supported.
+- Portfolio content, skills, links, and company details live in `app/data/portfolio.ts`.
+- Project URLs are not added when a public link is not verified.

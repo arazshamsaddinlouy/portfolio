@@ -6,7 +6,7 @@ export default function ContactSection() {
     <section className="contact-wrap shell" id="contact" aria-labelledby="contact-title">
       <div className="contact-panel" data-reveal>
         <p className="kicker">Start a conversation</p>
-        <h2 id="contact-title">Have a complex frontend problem?</h2>
+        <h2 id="contact-title">Let’s build something remarkable.</h2>
         <p>
           I’m based in Türkiye and open to senior frontend roles, remote
           collaborations and products worth caring about.

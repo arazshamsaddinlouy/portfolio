@@ -1,4 +1,4 @@
-export type ProjectTone = "forest" | "bronze" | "slate";
+export type ProjectTone = "forest" | "bronze" | "slate" | "violet" | "blue" | "coral";
 
 export interface NavigationItem {
   id: string;
@@ -38,7 +38,9 @@ export interface Project {
   description: string;
   technologies: string[];
   image: string;
-  url: string;
+  url?: string;
+  monogram?: string;
+  visualLabel?: string;
   tone: ProjectTone;
 }
 
