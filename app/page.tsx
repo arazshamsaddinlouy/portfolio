@@ -1,3 +1,4 @@
+import WhatsAppFloating from "./components/common/WhatsAppFloating";
 import ScrollEffects from "./components/common/ScrollEffects";
 import PortfolioFooter from "./components/layout/PortfolioFooter";
 import PortfolioHeader from "./components/layout/PortfolioHeader";
@@ -31,6 +32,7 @@ export default function Home() {
       </main>
 
       <PortfolioFooter />
+      <WhatsAppFloating />
     </>
   );
 }

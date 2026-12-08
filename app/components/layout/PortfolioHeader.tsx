@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { navigationItems, profile } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
+import FlowMark from "../common/FlowMark";
 
 export default function PortfolioHeader() {
   const [activeSection, setActiveSection] = useState("");
@@ -50,6 +51,7 @@ export default function PortfolioHeader() {
 
   return (
     <header className="site-header">
+      <a className="site-brand" href="#top" aria-label="Back to top"><FlowMark /><span>ARAZ SHAMS</span></a>
       <div className="mobile-nav-bar">
         <span>{activeLabel}</span>
         <button

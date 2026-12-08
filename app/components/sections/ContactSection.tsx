@@ -1,5 +1,6 @@
 import { profile } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
+import WhatsAppIcon from "../common/WhatsAppIcon";
 
 export default function ContactSection() {
   return (
@@ -11,9 +12,12 @@ export default function ContactSection() {
           I’m based in Türkiye and open to senior frontend roles, remote
           collaborations and products worth caring about.
         </p>
+        <div className="contact-actions">
         <a className="button contact-button" href={`mailto:${profile.email}`}>
-          {profile.email} <ArrowIcon diagonal />
+          Email me <ArrowIcon diagonal />
         </a>
+        <a className="button whatsapp-contact" href="https://wa.me/905825517897" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={21} /> Chat on WhatsApp <ArrowIcon diagonal /></a>
+        </div>
         <div className="contact-meta">
           <span>
             {profile.location} · {profile.timezone}
