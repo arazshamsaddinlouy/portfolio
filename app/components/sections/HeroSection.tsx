@@ -41,7 +41,7 @@ function PhotoEngineeringScene() {
       </motion.div>
       <motion.div className="engineering-window" style={reduced ? undefined : {x:nearX,y:nearY}} aria-hidden="true">
         <div className="engineering-window-title"><span>architecture.ts</span><span>↗</span></div>
-        <div className="engineering-code"><span className="code-purple">const</span> engineer = {'{'}<br/>  <span className="code-blue">focus</span>: <span className="code-green">'product'</span>,<br/>  <span className="code-blue">craft</span>: <span className="code-green">'precision'</span>,<br/>  <span className="code-blue">mindset</span>: <span className="code-green">'scale'</span><br/>{'}'};</div>
+        <div className="engineering-code"><span className="code-purple">const</span> engineer = {'{'}<br/>  <span className="code-blue">focus</span>: <span className="code-green">&apos;product&apos;</span>,<br/>  <span className="code-blue">craft</span>: <span className="code-green">&apos;precision&apos;</span>,<br/>  <span className="code-blue">mindset</span>: <span className="code-green">&apos;scale&apos;</span><br/>{'}'};</div>
       </motion.div>
       <motion.div className="engineering-stack" style={reduced ? undefined : {x:farX,y:farY}} aria-label="Technologies: Next.js, Angular, Vue.js, Node.js">
         <span className="engineering-stack-label">BUILDING WITH</span>
