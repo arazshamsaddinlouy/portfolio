@@ -6,8 +6,8 @@
   --font-ui:Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
-#work,#experience,#expertise,#contact{scroll-margin-top:110px}
+html{scroll-behavior:smooth;scroll-padding-top:110px;overflow-x:clip}
+#work,#experience,#expertise,#open,#contact{scroll-margin-top:112px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 84% 3%,#dce7ff77,transparent 35%),radial-gradient(circle at 8% 40%,#e4f5e62c,transparent 45%)}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{max-width:100%}
@@ -26,13 +26,12 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
 .brand-symbol{font-size:34px;font-weight:850;letter-spacing:-.105em;line-height:1;transition:font-size .38s cubic-bezier(.16,1,.3,1)}
 .topbar.is-scrolled .brand-symbol{font-size:30px}.brand-symbol span{color:var(--accent)}
 .brand-full{font-size:10px;font-weight:780;letter-spacing:.15em}
-.main-nav{display:flex;align-items:center;gap:29px}
-.main-nav a{position:relative;display:inline-flex;align-items:center;color:#586566;font-size:12px;font-weight:630;transition:color .23s ease}
-.main-nav a:after{content:"";position:absolute;left:0;right:100%;height:1px;bottom:-7px;background:var(--accent);transition:right .25s}
-.main-nav a:hover{color:var(--ink)}.main-nav a:hover:not(.is-active):after{right:0}
-.main-nav a.is-active{color:var(--accent);font-weight:760}
-.main-nav a.is-active:after{display:none}
-.nav-active-indicator{position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--accent);border-radius:3px;box-shadow:0 1px 5px rgba(38,103,243,.22);pointer-events:none}
+/* Compact navigation rail with a shared spring-animated active pill. */
+.main-nav{position:relative;display:flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(133,156,164,.19);border-radius:999px;background:rgba(115,140,159,.065);max-width:100%;min-width:0}
+.main-nav a{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:31px;padding:7px 12px;border-radius:999px;color:#586566;font-size:11px;font-weight:650;white-space:nowrap;transition:color .2s ease}
+.main-nav a:hover{color:var(--ink)}.main-nav a.is-active{color:var(--accent);font-weight:780}
+.nav-link-label{position:relative;z-index:1}.nav-label-small{display:none}
+.nav-active-indicator{position:absolute;inset:0;border:1px solid rgba(116,151,205,.24);border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 11px rgba(39,80,137,.1);pointer-events:none;z-index:0}
 .topbar-email{display:inline-flex;align-items:center;gap:11px;border:1px solid #bdc8c5;border-radius:100px;padding:10px 15px;font-size:12px;font-weight:720;transition:border .2s,background .2s,padding .38s cubic-bezier(.16,1,.3,1);white-space:nowrap}
 .topbar.is-scrolled .topbar-email{padding:7px 13px}
 .topbar-email:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -151,19 +150,21 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
 @media(max-width:960px){
  .container{width:min(100% - 50px,850px)}.hero{grid-template-columns:minmax(0,1fr) 218px;gap:33px;min-height:390px;padding-top:48px;padding-bottom:45px}
  .hero h1{font-size:clamp(41px,5.3vw,59px)}.portrait-frame{width:211px;height:260px}.portrait-photo{height:234px}
- .main-nav{gap:17px}.brand-full{display:none}.stats-band>div{gap:7px;padding:0 10px}.stats-band b{font-size:20px}.stats-band span{font-size:10px}
+ .main-nav{gap:2px}.main-nav a{padding:7px 10px;font-size:10.5px}.brand-full{display:none}.stats-band>div{gap:7px;padding:0 10px}.stats-band b{font-size:20px}.stats-band span{font-size:10px}
  .work-description{-webkit-line-clamp:3}.work-item{min-height:168px}
 }
 @media(max-width:650px){
- html{scroll-padding-top:103px}.container{width:calc(100% - 32px)}
- #work,#experience,#expertise,#contact{scroll-margin-top:114px}
+ html{scroll-padding-top:113px}.container{width:calc(100% - 32px)}
+ #work,#experience,#expertise,#open,#contact{scroll-margin-top:116px}
  .topbar,.topbar.is-scrolled{height:auto;min-height:61px}.topbar-inner{min-height:61px;flex-wrap:wrap;column-gap:9px;row-gap:0;padding-block:7px}
  .topbar.is-scrolled .topbar-inner{min-height:54px;padding-block:4px}
  .topbar.is-scrolled .brand-symbol{font-size:26px}
- .topbar.is-scrolled .main-nav{padding-top:6px;padding-bottom:1px}
+ .topbar.is-scrolled .main-nav{padding-top:3px;padding-bottom:3px}
  .topbar.is-scrolled .topbar-email{padding:7px 10px}
- .brand-symbol{font-size:28px}.main-nav{gap:15px;order:3;width:100%;justify-content:space-between;border-top:1px solid #dce3dd;padding:9px 2px 2px}
- .main-nav a{font-size:11px}.nav-active-indicator{bottom:-5px}.topbar-email{margin-left:auto;padding:8px 11px;font-size:11px}
+ .brand-symbol{font-size:28px}.main-nav{gap:2px;order:3;width:100%;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;border-color:rgba(133,156,164,.18);padding:3px}
+ .main-nav::-webkit-scrollbar{display:none}
+ .main-nav a{min-height:31px;padding:7px 11px;font-size:11px}.nav-label-full{display:none}.nav-label-small{display:inline}
+ .topbar-email{margin-left:auto;padding:8px 11px;font-size:11px}
  .hero{display:grid;grid-template-columns:1fr 116px;gap:12px;min-height:0;padding-top:37px;padding-bottom:30px;align-items:start}
  .hero-copy{grid-column:1/-1;grid-row:2}.hero-portrait-wrap{grid-column:2;grid-row:1;justify-content:end;margin-top:0}
  .portrait-frame{width:105px;height:121px;padding:4px;border-radius:55px 55px 9px 9px;box-shadow:none}
@@ -235,6 +236,6 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
  .work-card-link{touch-action:manipulation}
  .experience-hint{font-size:10px;margin:12px 0 2px}
  .topbar.is-scrolled{background:rgba(249,251,250,.975);box-shadow:0 8px 22px rgba(28,47,60,.1)}
- .topbar.is-scrolled .main-nav{border-top-color:transparent}
+ .topbar.is-scrolled .main-nav{border-top-color:rgba(133,156,164,.18)}
 }
 @media(prefers-reduced-motion:reduce){.hero-accent,.hero h1::after,.portrait-aura,.portrait-orbit-one{animation:none!important}}

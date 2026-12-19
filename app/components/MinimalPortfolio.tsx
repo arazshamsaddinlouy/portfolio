@@ -16,12 +16,13 @@ const WHATSAPP = "https://wa.me/905825517897";
 const LINKEDIN = "https://www.linkedin.com/in/araz-shams/";
 const GITHUB = "https://github.com/arazshamsaddinlouy";
 
-type SectionId = "work" | "experience" | "expertise" | "contact";
-const NAV_LINKS: { id: SectionId; label: string }[] = [
-  { id: "work", label: "Work" },
-  { id: "experience", label: "Experience" },
-  { id: "expertise", label: "Expertise" },
-  { id: "contact", label: "Contact" },
+type SectionId = "work" | "experience" | "expertise" | "open" | "contact";
+const NAV_LINKS: { id: SectionId; label: string; shortLabel: string; selector: string }[] = [
+  { id: "work", label: "Work", shortLabel: "Work", selector: ".work-section" },
+  { id: "experience", label: "Experience", shortLabel: "Experience", selector: ".experience-section" },
+  { id: "expertise", label: "Capabilities", shortLabel: "Skills", selector: ".expertise-section" },
+  { id: "open", label: "Open source", shortLabel: "Open", selector: ".open-section" },
+  { id: "contact", label: "Contact", shortLabel: "Contact", selector: ".bottom-grid" },
 ];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -71,6 +72,7 @@ export default function MinimalPortfolio() {
   const [showOldRoles, setShowOldRoles] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<SectionId | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   // The newest role starts expanded so the entire row reads as an interactive accordion.
   const [expandedRole, setExpandedRole] = useState<string | null>(() => {
     const first = experiences[0];
@@ -79,30 +81,32 @@ export default function MinimalPortfolio() {
   const reduced = useReducedMotion();
   const { scrollYProgress, scrollY } = useScroll();
 
-  // Keep the nav in sync with reading position, even when navigating using the
-  // keyboard, browser history, anchor links, or resizing a mobile viewport.
+  // Section headings animate inside Reveal. Track their stable parent sections,
+  // not the transformed headings: this prevents a one-section lag while scrolling.
   useEffect(() => {
     let frame = 0;
     const updateActiveSection = () => {
       frame = 0;
       const headerHeight = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().height ?? 70;
-      const activationLine = headerHeight + Math.min(window.innerHeight * 0.2, 145);
+      // A reading line one-third down the viewport activates the next
+      // section as its content becomes the user's main focus.
+      const readingLine = Math.max(headerHeight + 46, window.innerHeight * 0.36);
       let current: SectionId | null = null;
 
-      // Select the latest section that has passed the reading line; Open source
-      // and Education deliberately remain part of Expertise in the main nav.
-      for (const { id } of NAV_LINKS) {
-        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= activationLine) {
+      for (const { id, selector } of NAV_LINKS) {
+        const section = document.querySelector<HTMLElement>(selector);
+        if (section && section.getBoundingClientRect().top <= readingLine) {
           current = id;
         }
       }
 
-      // Contact sits near the end of a short page; ensure it still becomes active.
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32) {
-        current = "contact";
-      }
+      // The footer is short; without this the last section may never reach
+      // the reading line even though the user is at the bottom of the page.
+      const distanceFromBottom = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      if (distanceFromBottom <= 20) current = "contact";
       setActiveSection((previous) => previous === current ? previous : current);
     };
+
     const scheduleUpdate = () => {
       if (frame === 0) frame = window.requestAnimationFrame(updateActiveSection);
     };
@@ -111,13 +115,39 @@ export default function MinimalPortfolio() {
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
+    // Role accordions and "View all" buttons change document height without
+    // necessarily causing scroll events. Keep the indicator accurate then, too.
+    const main = document.querySelector("main");
+    const resizeObserver = main && typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(scheduleUpdate)
+      : null;
+    if (main) resizeObserver?.observe(main);
+
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       window.removeEventListener("hashchange", scheduleUpdate);
+      resizeObserver?.disconnect();
       if (frame !== 0) window.cancelAnimationFrame(frame);
     };
   }, []);
+
+  // Keep the active item visible when the five-link navigation overflows on a
+  // narrow phone. Scroll only the nav rail; never jump the whole page.
+  useEffect(() => {
+    if (!activeSection || !navRef.current) return;
+    const rail = navRef.current;
+    const item = rail.querySelector<HTMLAnchorElement>(`a[href="#${activeSection}"]`);
+    if (!item) return;
+    const railRect = rail.getBoundingClientRect();
+    const itemRect = item.getBoundingClientRect();
+    const delta = itemRect.left < railRect.left + 6
+      ? itemRect.left - railRect.left - 8
+      : itemRect.right > railRect.right - 6
+        ? itemRect.right - railRect.right + 8
+        : 0;
+    if (delta !== 0) rail.scrollBy({ left: delta, behavior: reduced ? "auto" : "smooth" });
+  }, [activeSection, reduced]);
   // Give the sticky navigation a compact, elevated state after the first scroll.
   // The two thresholds prevent flicker when scrolling near the top.
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -139,23 +169,25 @@ export default function MinimalPortfolio() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
           <a className="wordmark" href="#top" aria-label="Araz Shamsaddinlouy home"><span className="brand-symbol">a<span>.</span></span><span className="brand-full">ARAZ SHAMS</span></a>
-          <nav aria-label="Main navigation" className="main-nav">
-            {NAV_LINKS.map(({ id, label }) => (
+          <nav ref={navRef} aria-label="Main navigation" className="main-nav">
+            {NAV_LINKS.map(({ id, label, shortLabel }) => (
               <a
                 key={id}
                 href={`#${id}`}
                 className={activeSection === id ? "is-active" : undefined}
+                aria-label={label}
                 aria-current={activeSection === id ? "location" : undefined}
               >
-                {label}
                 {activeSection === id && (
                   <motion.span
                     className="nav-active-indicator"
                     layoutId="active-nav-section"
-                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 36 }}
+                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 410, damping: 34 }}
                     aria-hidden="true"
                   />
                 )}
+                <span className="nav-link-label nav-label-full">{label}</span>
+                <span className="nav-link-label nav-label-small">{shortLabel}</span>
               </a>
             ))}
           </nav>
