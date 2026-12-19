@@ -17,12 +17,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img{max-
 .arrow{font-family:Arial,sans-serif;display:inline-block;transition:transform .22s cubic-bezier(.16,1,.3,1);font-size:1.15em;line-height:1}
 a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
 
-/* Sticky navigation: subtle compression, frosted surface, and scroll elevation.
-   overflow-x:clip on html/body keeps sticky positioning working (hidden can trap it). */
-.topbar{position:sticky;z-index:90;top:0;height:69px;border-bottom:1px solid #d7dedbd8;background:#f9faf8e8;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);isolation:isolate;transition:height .38s cubic-bezier(.16,1,.3,1),background-color .38s ease,box-shadow .38s ease,border-color .38s ease}
-.topbar.is-scrolled{height:59px;background:#f7f9f8f4;border-bottom-color:#cbd6d8;box-shadow:0 11px 30px #1e2c3618}
-.topbar::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#739cf7 48%,transparent);transition:opacity .35s ease}
-.topbar.is-scrolled::after{opacity:.58}
+/* Sticky navigation: edge-free frosted glass that casts only a soft shadow when elevated. */
+.topbar{position:sticky;z-index:90;top:0;height:69px;border:0;background:rgba(249,251,250,.87);backdrop-filter:blur(15px) saturate(140%);-webkit-backdrop-filter:blur(15px) saturate(140%);isolation:isolate;box-shadow:none;transition:height .38s cubic-bezier(.16,1,.3,1),background-color .38s ease,box-shadow .38s ease,backdrop-filter .38s ease}
+.topbar.is-scrolled{height:59px;border:0;background:rgba(246,249,249,.69);backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:0 13px 32px rgba(28,47,60,.13)}
 .topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px;transition:padding .38s cubic-bezier(.16,1,.3,1)}
 .wordmark{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
 .brand-symbol{font-size:34px;font-weight:850;letter-spacing:-.105em;line-height:1;transition:font-size .38s cubic-bezier(.16,1,.3,1)}
@@ -71,6 +68,14 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
 .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}
 .work-item{position:relative;display:flex;gap:16px;min-height:151px;padding:22px 0;border-bottom:1px solid #d6dfda;transition:transform .24s,border .2s}
 .work-item:hover{transform:translateX(4px);border-bottom-color:#8cacff}
+.work-card-link{display:block;min-width:0;border-radius:4px;cursor:pointer}
+.work-card-link:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.work-card-link:hover .work-item,.work-card-link:focus-visible .work-item{border-bottom-color:#8cacff}
+.work-card-link:hover .work-titleline h3,.work-card-link:focus-visible .work-titleline h3{color:var(--accent)}
+.work-titleline h3{transition:color .24s ease}
+.work-visit{display:inline-flex;align-items:center;justify-content:center;flex:none;width:27px;height:27px;border-radius:50%;color:var(--accent);font-size:17px;transition:background-color .25s ease,transform .25s ease}
+.work-card-link:hover .work-visit,.work-card-link:focus-visible .work-visit{background:var(--accent-soft);transform:translate(2px,-2px)}
+.work-card-link:hover .work-visit .arrow,.work-card-link:focus-visible .work-visit .arrow{transform:translate(1px,-1px)}
 .work-image{width:47px;height:47px;flex:none;border:1px solid #e4e9e6;border-radius:10px;display:grid;place-items:center;background:#fff;overflow:hidden;padding:7px}
 .work-image img{width:100%;height:100%;object-fit:contain}
 .work-content{min-width:0;flex:1}.work-titleline{display:flex;justify-content:space-between;gap:10px;align-items:center}
@@ -79,16 +84,24 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
 .work-type{color:#2667f3;font-size:10px;font-weight:690;margin:3px 0 8px}
 .work-description{font-size:12px;line-height:1.57;color:#65716e;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .work-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:10px;color:#8a9690;font-weight:560}
-.work-bottom>a{width:20px;height:20px;color:#2252b7;display:inline-flex;align-items:center;justify-content:flex-end;font-size:14px}
+
 .private-label{font-size:9px;color:#919d9b;white-space:nowrap}
 .section-end{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:14px;color:#899692;font-size:10px}
 .text-button{display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;padding:8px 0;color:#205add;font-size:12px;font-weight:740;white-space:nowrap}
 .text-button:hover{color:#0f398e}
 
 /* An approachable compact résumé timeline */
+.experience-hint{display:flex;gap:9px;align-items:center;margin:15px 0 2px;color:#667775;font-size:11px;letter-spacing:.01em}
+.hint-dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #2667f315}
 .experience-list{padding-top:5px}.role-entry{border-bottom:1px solid var(--line)}
+.role-entry.expanded{border-bottom-color:#bac9dc}
+.role-entry.expanded .role-main strong{color:#2055c0}
 .role-toggle{display:grid;grid-template-columns:40px minmax(0,1fr) 173px 22px;align-items:center;width:100%;gap:15px;background:transparent;border:0;text-align:left;padding:13px 2px;transition:background .2s}
-.role-toggle:hover .role-main strong{color:var(--accent)}
+.role-toggle:hover .role-main strong,.role-toggle:focus-visible .role-main strong{color:var(--accent)}
+.role-toggle:hover,.role-toggle:focus-visible{background:linear-gradient(90deg,rgba(223,233,255,.25),transparent 62%)}
+.role-toggle{border-radius:3px;cursor:pointer}
+.role-chevron{transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.role-toggle:hover .role-chevron{transform:scale(1.15)}
 .role-logo{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;background:#fff;border:1px solid #e3e8e5;padding:6px;overflow:hidden}
 .role-logo img{width:100%;height:100%;object-fit:contain}
 .role-main{min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -200,3 +213,23 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
  .portrait-orbit,.portrait-aura{display:none}
  .work-item:hover .work-image,.work-item:hover .work-content{transform:none!important}
 }
+
+/* Hero refinement: editorial color-shift, compact animated rule and subtle portrait bloom. */
+.hero-accent{background:linear-gradient(107deg,#235fe2 0%,#3c85ff 35%,#1d4ece 69%,#5a94ff 100%);background-size:220% 100%;color:var(--accent);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hero-ink-shift 9s ease-in-out infinite alternate}
+.hero h1::after{content:"";display:block;width:59px;height:3px;margin-top:18px;background:linear-gradient(90deg,var(--accent),#9bc8ff);border-radius:5px;transform-origin:left center;animation:hero-rule-in 1.15s cubic-bezier(.16,1,.3,1) both}
+.hero-description{margin-top:16px}
+.portrait-frame{box-shadow:0 24px 60px rgba(21,51,86,.13),0 0 0 1px rgba(60,125,238,.07)}
+.portrait-aura{animation:hero-aura-breathe 7s ease-in-out infinite alternate}
+.portrait-orbit-one{animation:hero-orbit-drift 11s ease-in-out infinite alternate}
+@keyframes hero-ink-shift{from{background-position:0% center}to{background-position:100% center}}
+@keyframes hero-rule-in{from{transform:scaleX(.08);opacity:.2}to{transform:scaleX(1);opacity:1}}
+@keyframes hero-aura-breathe{from{opacity:.57;filter:blur(16px)}to{opacity:.94;filter:blur(24px)}}
+@keyframes hero-orbit-drift{from{rotate:-4deg}to{rotate:4deg}}
+@media(max-width:650px){
+ .hero h1::after{margin-top:13px;width:43px}
+ .work-card-link{touch-action:manipulation}
+ .experience-hint{font-size:10px;margin:12px 0 2px}
+ .topbar.is-scrolled{background:rgba(246,249,249,.76);box-shadow:0 8px 22px rgba(28,47,60,.1)}
+ .topbar.is-scrolled .main-nav{border-top-color:transparent}
+}
+@media(prefers-reduced-motion:reduce){.hero-accent,.hero h1::after,.portrait-aura,.portrait-orbit-one{animation:none!important}}

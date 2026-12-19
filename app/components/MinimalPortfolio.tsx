@@ -62,7 +62,11 @@ export default function MinimalPortfolio() {
   const [showAllWork, setShowAllWork] = useState(false);
   const [showOldRoles, setShowOldRoles] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [expandedRole, setExpandedRole] = useState<string | null>(null);
+  // The newest role starts expanded so the entire row reads as an interactive accordion.
+  const [expandedRole, setExpandedRole] = useState<string | null>(() => {
+    const first = experiences[0];
+    return first ? `${first.company}${first.period}` : null;
+  });
   const reduced = useReducedMotion();
   const { scrollYProgress, scrollY } = useScroll();
   // Give the sticky navigation a compact, elevated state after the first scroll.
@@ -138,16 +142,30 @@ export default function MinimalPortfolio() {
             {displayedWork.map((project, i) => (
               <Reveal key={project.number} delay={(i % 2) * 0.06}>
                 <DepthTrack direction={i % 2 === 0 ? 1 : -1}>
-                  <motion.article className="work-item" style={reduced ? undefined : { transformPerspective: 1200 }}
-                    whileHover={reduced ? undefined : { rotateX: -2, rotateY: i % 2 === 0 ? 2 : -2, y: -3 }}
-                    transition={{ type: "spring", stiffness: 210, damping: 23 }}>
-                  <div className="work-image" aria-hidden="true"><Image src={project.image} alt="" width={58} height={58} sizes="58px" unoptimized /></div>
-                  <div className="work-content"><div className="work-titleline"><h3>{project.name}</h3><span className="work-number">{project.number}</span></div>
-                    <p className="work-type">{project.type}</p>
-                    <p className="work-description">{project.description}</p>
-                    <div className="work-bottom"><span>{project.technologies.slice(0, 3).join("  ·  ")}</span>{project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name}`}><Arrow diagonal /></a> : <span aria-label="Private project" className="private-label">Private work</span>}</div>
-                  </div>
-                  </motion.article>
+                  {(() => {
+                    const card = (
+                      <motion.article className={`work-item${project.url ? " has-link" : ""}`}
+                        style={reduced ? undefined : { transformPerspective: 1200 }}
+                        whileHover={reduced ? undefined : { rotateX: -2, rotateY: i % 2 === 0 ? 2 : -2, y: -3 }}
+                        transition={{ type: "spring", stiffness: 210, damping: 23 }}>
+                        <div className="work-image" aria-hidden="true"><Image src={project.image} alt="" width={58} height={58} sizes="58px" unoptimized /></div>
+                        <div className="work-content">
+                          <div className="work-titleline"><h3>{project.name}</h3><span className="work-number">{project.number}</span></div>
+                          <p className="work-type">{project.type}</p>
+                          <p className="work-description">{project.description}</p>
+                          <div className="work-bottom">
+                            <span>{project.technologies.slice(0, 3).join("  ·  ")}</span>
+                            {project.url ? <span className="work-visit" aria-hidden="true"><Arrow diagonal /></span> : <span className="private-label">Private work</span>}
+                          </div>
+                        </div>
+                      </motion.article>
+                    );
+                    return project.url ? (
+                      <a className="work-card-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`}>
+                        {card}
+                      </a>
+                    ) : card;
+                  })()}
                 </DepthTrack>
               </Reveal>
             ))}
@@ -158,7 +176,8 @@ export default function MinimalPortfolio() {
         </section>
 
         <section className="content-section container experience-section" aria-labelledby="experience-title">
-          <Reveal><SectionHeading id="experience" index="02" title="Experience" detail="Architecture, delivery & leadership" /></Reveal>
+          <Reveal><SectionHeading id="experience" index="02" title="Experience" detail="Select a role to see details" /></Reveal>
+          <p className="experience-hint"><span className="hint-dot" aria-hidden="true" /> Click or tap a role to explore its responsibilities and impact.</p>
           <div className="experience-list">
             {displayedRoles.map((job, i) => {
               const key = `${job.company}${job.period}`;
@@ -166,7 +185,7 @@ export default function MinimalPortfolio() {
               return (
                 <Reveal key={key} delay={Math.min(i, 3) * 0.025}>
                   <div className={`role-entry${opened ? " expanded" : ""}`}>
-                    <button type="button" className="role-toggle" onClick={() => setExpandedRole(opened ? null : key)} aria-expanded={opened}>
+                    <button type="button" className="role-toggle" onClick={() => setExpandedRole(opened ? null : key)} aria-expanded={opened} aria-controls={`role-detail-${i}`}>
                       <span className="role-logo"><Image src={job.logo} alt="" width={44} height={44} unoptimized sizes="44px" /></span>
                       <span className="role-main"><strong>{job.role}</strong><span>{job.company} <span className="role-divider">/</span> {job.location}</span></span>
                       <span className="role-period">{job.period}</span>
@@ -174,7 +193,7 @@ export default function MinimalPortfolio() {
                     </button>
                     <AnimatePresence initial={false}>
                       {opened && (
-                        <motion.div className="role-detail" initial={reduced ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.27, ease: "easeInOut" }}>
+                        <motion.div id={`role-detail-${i}`} className="role-detail" initial={reduced ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.27, ease: "easeInOut" }}>
                           <p>{job.summary}</p>
                           <ul>{job.achievements.map(point => <li key={point}>{point}</li>)}</ul>
                           <span className="role-tech">{job.technologies.join(" · ")}</span>
