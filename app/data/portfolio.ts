@@ -1,384 +1,143 @@
-import type {
-  Education,
-  ExperienceItem,
-  Metric,
-  NavigationItem,
-  OpenSourceProject,
-  PortfolioProfile,
-  Project,
-  SkillGroup,
-} from "../types/portfolio";
+import type { Education, ExperienceItem, Metric, NavigationItem, OpenSourceProject, PortfolioProfile, Project, SkillGroup } from "../types/portfolio";
 
 export const profile: PortfolioProfile = {
   name: "Araz Shamsaddinlouy",
-  role: "Senior Software Engineer · Frontend-Focused",
+  role: "Senior Frontend Engineer",
   location: "Antalya, Türkiye",
   timezone: "UTC+3",
   email: "araz.shamsaddin@gmail.com",
-  portrait: "/images/profile.png",
+  portrait: "/images/araz-portrait.webp",
   socialLinks: [
-    { label: "LinkedIn", href: "https://linkedin.com/in/araz-shams" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/araz-shams/" },
     { label: "GitHub", href: "https://github.com/arazshamsaddinlouy" },
-    {
-      label: "Stack Overflow",
-      href: "https://stackoverflow.com/users/4877606/araz-shamsaddinlouy",
-    },
+    { label: "Portfolio", href: "https://arazshams.vercel.app" },
   ],
 };
 
 export const navigationItems: NavigationItem[] = [
-  { id: "skills", label: "Skills" },
+  { id: "work", label: "Selected work" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
+  { id: "skills", label: "Expertise" },
   { id: "open-source", label: "Open source" },
   { id: "education", label: "Education" },
   { id: "contact", label: "Contact" },
 ];
 
 export const metrics: Metric[] = [
-  { value: "11+", lines: ["Years building", "digital products"] },
-  { value: "4", lines: ["Core frontend", "ecosystems"] },
-  { value: "2", lines: ["Open-source", "Angular packages"] },
+  { value: "11+", lines: ["Years of", "engineering"] },
+  { value: "30+", lines: ["Dealy business", "modules"] },
+  { value: "100+", lines: ["Dealy API", "endpoints"] },
 ];
 
 export const skillGroups: SkillGroup[] = [
-  {
-    title: "Frontend engineering",
-    items: [
-      "React",
-      "Next.js",
-      "Angular",
-      "Vue",
-      "Nuxt",
-      "TypeScript",
-      "React Native",
-    ],
-  },
-  {
-    title: "State & interface",
-    items: [
-      "Redux",
-      "Zustand",
-      "NgRx",
-      "Pinia",
-      "RxJS",
-      "Tailwind CSS",
-      "Ant Design",
-    ],
-  },
-  {
-    title: "Architecture & quality",
-    items: [
-      "SSR / SSG",
-      "Design systems",
-      "Core Web Vitals",
-      "WCAG",
-      "Jest",
-      "Vitest",
-      "Cypress",
-    ],
-  },
-  {
-    title: "Backend & delivery",
-    items: [
-      "Node.js",
-      "Express",
-      "NestJS",
-      "PostgreSQL",
-      "Docker",
-      "Azure",
-      "CI/CD",
-    ],
-  },
+  { title: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Angular 19", "Vue 3", "Nuxt 4", "React Native"] },
+  { title: "Architecture & state", items: ["Frontend architecture", "Feature-based design", "Redux", "Zustand", "TanStack Query", "RxJS", "NgRx", "SSR", "RBAC"] },
+  { title: "Quality & delivery", items: ["Vitest", "React Testing Library", "Jest", "CI/CD", "Docker", "TFS / YAML", "Orval", "Web performance"] },
+  { title: "Backend & collaboration", items: ["Node.js", "Express.js", "Sequelize", "MySQL", "REST APIs", "Code review", "Mentoring", "Technical leadership"] },
 ];
 
 export const experiences: ExperienceItem[] = [
   {
-    period: "Oct 2026 — Present",
-    role: "Frontend Developer (Nuxt)",
-    company: "A-GOS",
-    logo: "",
-    location: "Remote",
-    summary:
-      "Engineering frontend workflows for an autonomous maritime procurement and victualling platform.",
+    period: "Sep 2026 — Present", role: "Senior Frontend Engineer", company: "Niwan", logo: "/images/companies/niwan.png", location: "Remote · Full-time",
+    summary: "Modernizing financial management, payment and wallet interfaces across React and mobile products.",
     achievements: [
-      "Developed stock overview, stock count and initial ROB workflows with Nuxt, Vue 3 and TypeScript, including server-side sorting and pagination.",
-      "Implemented deviation confirmation flows for stock counts with per-item explanations, validation and reliable save handling.",
-      "Improved weekly menu interactions and reusable UI patterns while refactoring service integrations with Orval-generated API clients and maintaining Vitest coverage.",
-    ],
-    technologies: ["Nuxt", "Vue 3", "TypeScript", "Tailwind CSS", "Orval", "Vitest"],
+      "Refactored an existing financial administration platform into reusable React, TypeScript and Tailwind CSS modules, improving consistency across devices.",
+      "Implemented authentication, RBAC, KYC and financial workflows with standardized API handling, Vitest and React Testing Library coverage.",
+      "Contributed to Flutter wallet flows while maintaining primary ownership of React-based frontend delivery.",
+    ], technologies: ["React", "TypeScript", "Tailwind CSS", "Zustand", "Vitest", "Flutter"],
   },
   {
-    period: "Dec 2020 — Jul 2026",
-    role: "Senior Frontend Engineer",
-    company: "Informatics Services Corporation",
-    logo: "/images/companies/isc.jpg",
-    location: "Tehran, Iran",
-    summary:
-      "Delivered enterprise products for banking, clearing, recruitment and internal operations across multiple frontend stacks.",
+    period: "Aug 2026 — Present", role: "Frontend Lead", company: "Dealy.ir", logo: "/images/companies/dealy.png", location: "Remote · Full-time",
+    summary: "Leading architecture across a React admin platform and a Next.js customer experience.",
     achievements: [
-      "Architected the Asian Clearing Union’s public, B2B and administration experiences with React, TypeScript, Tailwind CSS, Redux, Zustand and Ant Design.",
-      "Modernized HR, payroll and back-office systems with Angular, Vue and Node.js while creating reusable foundations shared across product teams.",
-      "Built a full recruitment platform with React, Sass, Node.js and Express, contributed to React Native products and mentored engineers through reviews and technical guidance.",
-    ],
-    technologies: [
-      "React",
-      "Angular",
-      "Vue",
-      "TypeScript",
-      "Node.js",
-      "React Native",
-    ],
+      "Designed scalable, feature-based architecture for 30+ business modules and integrated 100+ API endpoints through Orval-generated clients.",
+      "Reduced loading time by over 3 seconds and JavaScript bundle size from 10 MB to below 3 MB with lazy loading and caching strategies.",
+      "Established roughly 1,000 automated tests and Docker-based delivery checks; reviewed code and mentored two frontend engineers.",
+    ], technologies: ["React", "Next.js", "TypeScript", "TanStack Query", "Orval", "Docker"],
   },
   {
-    period: "Nov 2019 — Nov 2020",
-    role: "Senior Frontend Engineer",
-    company: "Sheypoor",
-    logo: "/images/companies/sheypoor.png",
-    location: "Tehran, Iran",
-    summary:
-      "Worked on a large-scale marketplace serving millions of users, with a focus on trusted transactions and frontend performance.",
+    period: "Oct — Nov 2026", role: "Frontend Engineer · Contract", company: "A-GOS", logo: "/images/companies/agos.png", location: "Dubai · Remote",
+    summary: "Short-term engagement on an AI-enabled maritime provisioning platform.",
     achievements: [
-      "Built the secure payment workflow using JavaScript, jQuery and Knockout.js, translating sensitive transaction steps into a clear user journey.",
-      "Improved production performance by optimizing bundle sizes and assets and introducing reliable minification and delivery practices.",
-      "Maintained and refactored legacy modules while collaborating with product, backend and QA teams on high-traffic releases.",
-    ],
-    technologies: [
-      "JavaScript",
-      "jQuery",
-      "Knockout.js",
-      "SCSS",
-      "Performance",
-    ],
+      "Built an SSE-powered chef assistant in Nuxt 4 and Vue 3 for real-time conversation and inventory-informed menu suggestions.",
+      "Refactored oversized components into reusable modules, introduced a Figma-based theme and standardized API services using Orval.",
+      "Delivered inventory validation, stock-count and weekly menu flows with Vitest-backed frontend improvements.",
+    ], technologies: ["Nuxt 4", "Vue 3", "TypeScript", "SSE", "Orval", "Vitest"],
   },
   {
-    period: "Sep 2018 — Sep 2019",
-    role: "Senior Angular / React / Vue Developer",
-    company: "Pooya Co.",
-    logo: "/images/companies/pooya.png",
-    location: "Tehran, Iran",
-    summary:
-      "Helped a startup team turn a localized social-product concept into a responsive, map-enabled platform.",
+    period: "Oct — Nov 2026", role: "Frontend & Mobile Engineer · Freelance", company: "Kourosh Mall", logo: "/images/companies/kourosh.png", location: "Remote · Project engagement",
+    summary: "Independent frontend and mobile delivery through an external development partner.",
     achievements: [
-      "Architected a localized social platform with Angular and built real-time interactive modules using Google Maps APIs.",
-      "Developed a Vue-based administration dashboard for searching, editing and moderating multiple content types.",
-      "Created reusable interface patterns across React, Angular, Vue and Nuxt while working closely with design and backend teams.",
-    ],
-    technologies: ["Angular", "React", "Vue", "Nuxt", "Google Maps", "RxJS"],
+      "Owned architecture for a React/TypeScript administration platform and a React Native Android application.",
+      "Built restaurant and cinema discovery, mall and entertainment information, media galleries and a visitor-assistance agent.",
+      "Used Zustand and TanStack Query and delivered an APK for stakeholder testing; store release was not part of the engagement.",
+    ], technologies: ["React", "React Native", "TypeScript", "Zustand", "TanStack Query"],
   },
   {
-    period: "Apr 2018 — Sep 2018",
-    role: "React Developer",
-    company: "Digikala",
-    logo: "/images/companies/digikala.svg",
-    location: "Tehran, Iran",
-    summary:
-      "Contributed to internal products for the Middle East’s largest e-commerce company.",
+    period: "Dec 2020 — Jul 2026", role: "Senior Software Developer", company: "Informatics Services Corporation", logo: "/images/companies/isc.jpg", location: "Tehran · On-site",
+    summary: "Architected enterprise, clearing, recruitment and internal systems in banking and financial technology.",
     achievements: [
-      "Helped the frontend team rewrite search experiences used across a large and complex e-commerce ecosystem.",
-      "Built a React financial dashboard that converted large spreadsheet workflows into a structured digital process.",
-      "Created reusable class-based React components and worked with product owners and backend engineers in an Agile delivery cycle.",
-    ],
-    technologies: ["React", "Redux", "JavaScript", "SCSS", "Agile"],
+      "Architected the Asian Clearing Union’s React/TypeScript member and administration portals, including confidential settlement reporting, document exchange, JWT/refresh-token flows and RBAC.",
+      "Built the corporate website, careers portal and internal application hub, the latter serving approximately 1,000 daily unique users.",
+      "Developed Node.js/Express services with Sequelize/MySQL, Windows authentication and TFS/YAML CI/CD pipelines for Linux and Windows deployments.",
+    ], technologies: ["React", "TypeScript", "Redux", "Zustand", "Express", "MySQL", "CI/CD"],
   },
   {
-    period: "Jan 2016 — Jul 2018",
-    role: "Angular Developer",
-    company: "Telewebion",
-    logo: "/images/companies/telewebion.svg",
-    location: "Tehran, Iran",
-    summary:
-      "Built and evolved video-on-demand experiences for a high-traffic media platform.",
-    achievements: [
-      "Developed recommendation streams, featured-video sliders and reusable VOD modules with AngularJS.",
-      "Migrated legacy AngularJS experiences to Angular with server-side rendering, improving SEO, maintainability and perceived performance.",
-      "Delivered multiple streaming products, including child-focused VOD platforms, with responsive and cross-browser behavior.",
-    ],
-    technologies: ["Angular", "AngularJS", "TypeScript", "SSR", "RxJS", "VOD"],
+    period: "Nov 2019 — Nov 2020", role: "Senior Frontend Engineer", company: "Sheypoor", logo: "/images/companies/sheypoor.png", location: "Tehran · On-site",
+    summary: "Payment flows and frontend performance for a major classifieds marketplace.",
+    achievements: ["Built secure payment workflows with JavaScript, jQuery and Knockout.js.", "Optimized production assets and JavaScript delivery for improved page performance."],
+    technologies: ["JavaScript", "Knockout.js", "jQuery", "Performance"],
   },
   {
-    period: "Jan 2015 — Jan 2016",
-    role: "JavaScript Developer",
-    company: "GSM",
-    logo: "/images/companies/gsm.png",
-    location: "Tehran, Iran",
-    summary:
-      "Rebuilt a deprecated publication website into a modern, maintainable frontend.",
-    achievements: [
-      "Converted the legacy website into a new responsive experience using JavaScript, jQuery, HTML5 and CSS3.",
-      "Created reusable interface elements and integrated frontend pages with existing content and backend services.",
-      "Improved browser consistency, usability and maintainability through systematic refactoring.",
-    ],
-    technologies: ["JavaScript", "jQuery", "HTML5", "CSS3", "SCSS"],
+    period: "Sep 2018 — Sep 2019", role: "Senior Frontend Developer", company: "Pooya Co.", logo: "/images/companies/pooya.png", location: "Tehran · On-site",
+    summary: "Localized social-networking and content management products.",
+    achievements: ["Designed Angular interfaces with interactive Google Maps features.", "Built a Vue-based administrative dashboard for content management and search."],
+    technologies: ["Angular", "Vue", "Google Maps", "JavaScript"],
+  },
+  {
+    period: "Apr — Sep 2018", role: "React Developer", company: "Digikala", logo: "/images/companies/digikala.svg", location: "Tehran · On-site",
+    summary: "Search and internal finance tools in a large e-commerce environment.",
+    achievements: ["Helped rebuild the e-commerce search experience.", "Developed a React finance dashboard converting large spreadsheet workflows to structured digital records."],
+    technologies: ["React", "JavaScript", "Frontend development"],
+  },
+  {
+    period: "Jan 2016 — Mar 2018", role: "Angular Developer", company: "Telewebion", logo: "/images/companies/telewebion.svg", location: "Tehran · On-site",
+    summary: "Video-on-demand frontend modernization and search visibility.",
+    achievements: ["Built AngularJS video archive features and interactive homepage experiences.", "Helped migrate to Angular 4 with component architecture, RxJS and server-side rendering for SEO."],
+    technologies: ["AngularJS", "Angular 4", "RxJS", "SSR"],
+  },
+  {
+    period: "Jan 2015 — Jan 2016", role: "Frontend Developer", company: "GSM Group", logo: "/images/companies/gsm.png", location: "Tehran · On-site",
+    summary: "Modernized a legacy publishing website.",
+    achievements: ["Rebuilt frontend pages using JavaScript, jQuery, HTML5 and CSS3."],
+    technologies: ["JavaScript", "HTML", "CSS", "jQuery"],
   },
 ];
 
 export const projects: Project[] = [
-  {
-    number: "01",
-    name: "A-GOS",
-    type: "Maritime · Autonomous procurement",
-    description: "Nuxt-based ship provisioning interfaces spanning stock counts, inventory, weekly menus and robust API-driven workflows.",
-    technologies: ["Nuxt", "Vue 3", "TypeScript", "Orval"],
-    image: "",
-    url: "https://a-gos.com/",
-    tone: "forest",
-    monogram: "A·GOS",
-    visualLabel: "MARITIME / PROCUREMENT",
-  },
-  {
-    number: "02",
-    name: "Niwan · Loculus Wallet",
-    type: "Fintech · Digital wallet",
-    description:
-      "Building responsive Flutter wallet experiences across mobile, tablet and desktop, including authentication and account flows with automated tests.",
-    technologies: ["Flutter", "Dart", "Responsive UI", "Testing"],
-    image: "",
-    tone: "violet",
-    monogram: "NW",
-    visualLabel: "WALLET / INTERFACE",
-  },
-  {
-    number: "03",
-    name: "Kourosh Mall",
-    type: "Commerce · Admin platform",
-    description:
-      "Developing a React administration platform with reusable RTL interfaces, catalog workflows and management dashboards.",
-    technologies: ["React", "TypeScript", "Ant Design", "Tailwind CSS"],
-    image: "",
-    tone: "blue",
-    monogram: "KM",
-    visualLabel: "COMMERCE / SYSTEMS",
-  },
-  {
-    number: "04",
-    name: "Dealy.ir",
-    type: "E-commerce · Merchant tools",
-    description:
-      "Implementing store management interfaces, searchable data tables and consistent Persian RTL interactions for an e-commerce admin platform.",
-    technologies: ["React", "TypeScript", "RTL", "REST APIs"],
-    image: "",
-    url: "https://dealy.ir",
-    tone: "coral",
-    monogram: "D.",
-    visualLabel: "MERCHANT / EXPERIENCE",
-  },
-  {
-    number: "05",
-    name: "ProptIQ",
-    type: "Proptech · AI real estate",
-    description:
-      "An AI-powered property experience helping buyers and investors explore Australian real estate with a responsive Angular application.",
-    technologies: ["Angular", "TypeScript", "SSR", "RxJS"],
-    image: "/images/logo/ProptIQ.svg",
-    url: "https://dev.proptiq.com.au",
-    tone: "forest",
-    monogram: "P",
-    visualLabel: "PROPERTY / INTELLIGENCE",
-  },
-  {
-    number: "06",
-    name: "TalaeShow",
-    type: "Fintech · Precious metals",
-    description:
-      "A responsive gold and silver trading experience developed with React, TypeScript and API integrations.",
-    technologies: ["React", "TypeScript", "Vite", "REST APIs"],
-    image: "/images/logo/TalaeiShow.svg",
-    url: "https://talaeshow.com",
-    tone: "bronze",
-    monogram: "TS",
-    visualLabel: "TRADING / INTERFACE",
-  },
-  {
-    number: "07",
-    name: "Ergo Raffle",
-    type: "Web platform · Crowdfunding",
-    description:
-      "A responsive crowdfunding platform with React, SCSS and REST API integration.",
-    technologies: ["React", "SCSS", "REST APIs"],
-    image: "/images/logo/ErgoRaffle.png",
-    url: "https://ergoraffle.com",
-    tone: "slate",
-    monogram: "ER",
-    visualLabel: "COMMUNITY / PLATFORM",
-  },
+  { number: "01", name: "Dealy.ir", type: "Marketplace · Frontend leadership", description: "Led React and Next.js architecture across 30+ modules and 100+ endpoints, with performance improvements, automated testing and engineering mentorship.", technologies: ["React", "Next.js", "TypeScript", "TanStack Query"], image: "/images/companies/dealy.png", url: "https://dealy.ir", tone: "coral", visualLabel: "LEADERSHIP / ARCHITECTURE" },
+  { number: "02", name: "Asian Clearing Union", type: "Fintech · Member platform", description: "Architected confidential member and administration portals for financial reporting, settlement data, secure document exchange and role-based access.", technologies: ["React", "TypeScript", "Zustand", "RBAC"], image: "/images/companies/isc.jpg", tone: "blue", visualLabel: "BANKING / ENTERPRISE" },
+  { number: "03", name: "Niwan", type: "Fintech · Payments & wallets", description: "Modernized financial administration workflows, reusable React interfaces and mobile wallet journeys with a focus on maintainability and testing.", technologies: ["React", "TypeScript", "Tailwind", "Flutter"], image: "/images/companies/niwan.png", tone: "violet", visualLabel: "PAYMENTS / FINTECH" },
+  { number: "04", name: "A-GOS", type: "AI · Maritime operations", description: "Built an SSE-powered chef assistant and improved Nuxt service architecture, stock operations and menu-planning workflows in a two-month contract.", technologies: ["Nuxt 4", "Vue 3", "SSE", "Vitest"], image: "/images/companies/agos.png", url: "https://a-gos.com/", tone: "forest", visualLabel: "AI / OPERATIONS" },
+  { number: "05", name: "Kourosh Mall", type: "Retail · React Native", description: "Architected a React admin system and delivered a React Native Android app for venue discovery, mall information and visitor assistance.", technologies: ["React", "React Native", "Zustand"], image: "/images/companies/kourosh.png", tone: "blue", visualLabel: "MOBILE / RETAIL" },
+  { number: "06", name: "ProptIQ", type: "Proptech · AI real estate", description: "Built Angular 19 SSR property discovery and progressive multi-request reporting workflows, with RxJS and NgRx powering forecast dependencies.", technologies: ["Angular 19", "RxJS", "NgRx", "SSR"], image: "/images/logo/ProptIQ.svg", tone: "forest", visualLabel: "PROPERTY / INSIGHTS" },
+  { number: "07", name: "TalaeShow", type: "Fintech · Precious metals", description: "Owned the frontend refactoring and architecture of a React/Redux gold and silver trading platform.", technologies: ["React", "Redux", "TypeScript"], image: "/images/logo/TalaeiShow.svg", tone: "bronze", visualLabel: "TRADING / FRONTEND" },
+  { number: "08", name: "Ergo Raffle", type: "Web3 · Crowdfunding", description: "Built React-based interfaces for campaign discovery, contributions and campaign outcomes on the Ergo crowdfunding platform.", technologies: ["React", "JavaScript", "SCSS"], image: "/images/logo/ErgoRaffle.png", url: "https://ergoraffle.com", tone: "slate", visualLabel: "WEB3 / COMMUNITY" },
 ];
 
 export const openSourceProjects: OpenSourceProject[] = [
-  {
-    name: "ngx-angular-datepicker",
-    icon: "npm",
-    category: "Angular · TypeScript",
-    description:
-      "A modern Persian (Jalali) datepicker with localization, theme customization and a clean Angular API.",
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/arazshamsaddinlouy/ngx-persian-datepicker",
-      },
-      {
-        label: "npm",
-        href: "https://www.npmjs.com/package/ngx-angular-datepicker",
-      },
-    ],
-  },
-  {
-    name: "ngx-music-audio-player",
-    icon: "♪",
-    category: "Angular · RxJS",
-    description:
-      "A responsive audio player with playlists, familiar playback controls and a straightforward integration surface.",
-    accent: true,
-    links: [
-      {
-        label: "GitHub",
-        href: "https://github.com/arazshamsaddinlouy/audio-player",
-      },
-      {
-        label: "npm",
-        href: "https://www.npmjs.com/package/ngx-music-audio-player",
-      },
-    ],
-  },
+  { name: "ngx-angular-datepicker", icon: "npm", category: "Angular · TypeScript", description: "A Persian (Jalali) datepicker with localization and custom themes.", links: [{ label: "GitHub", href: "https://github.com/arazshamsaddinlouy/ngx-persian-datepicker" }, { label: "npm", href: "https://www.npmjs.com/package/ngx-angular-datepicker" }] },
+  { name: "ngx-music-audio-player", icon: "♫", category: "Angular · RxJS", description: "A reusable player with playlists and straightforward integration for Angular apps.", accent: true, links: [{ label: "GitHub", href: "https://github.com/arazshamsaddinlouy/audio-player" }, { label: "npm", href: "https://www.npmjs.com/package/ngx-music-audio-player" }] },
 ];
 
-export const education: Education = {
-  period: "2004 — 2009",
-  degree: "Master of Engineering",
-  field: "Electronic & Electrical Engineering",
-  university: "University of Birmingham",
-  logo: "/images/university-birmingham-logo.png",
-  url: "https://www.birmingham.ac.uk",
-};
+export const education: Education = { period: "2007 — 2009", degree: "Master of Engineering (MEng)", field: "Electronic & Electrical Engineering · Upper Second-Class Honours (2:1)", university: "University of Birmingham", logo: "/images/university-birmingham-logo.png", url: "https://www.birmingham.ac.uk" };
 
 export const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: profile.name,
-  url: "https://arazshams.vercel.app",
-  image:
-    "https://arazshams.vercel.app/images/profile.png",
-  jobTitle: profile.role,
-  description:
-    "Senior Software Engineer specializing in frontend architecture, with 11+ years building scalable web and cross-platform products.",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Antalya",
-    addressCountry: "TR",
-  },
+  "@context": "https://schema.org", "@type": "Person", name: profile.name,
+  url: "https://arazshams.vercel.app", image: "https://arazshams.vercel.app/images/araz-portrait.webp", jobTitle: profile.role,
+  description: "Senior Frontend Engineer with 11+ years of experience in React, Next.js, Angular, Vue, frontend architecture and technical leadership.",
+  address: { "@type": "PostalAddress", addressLocality: "Antalya", addressCountry: "TR" },
   sameAs: profile.socialLinks.map((link) => link.href),
-  knowsAbout: [
-    "React",
-    "Next.js",
-    "Angular",
-    "Vue.js",
-    "TypeScript",
-    "Frontend Architecture",
-    "Web Performance",
-    "Design Systems",
-  ],
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: education.university,
-  },
+  knowsAbout: ["React", "Next.js", "TypeScript", "Angular", "Vue", "Nuxt", "Frontend Architecture", "React Native", "CI/CD", "Technical Leadership"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: education.university },
 };

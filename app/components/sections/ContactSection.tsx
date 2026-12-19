@@ -6,29 +6,16 @@ export default function ContactSection() {
   return (
     <section className="contact-wrap shell" id="contact" aria-labelledby="contact-title">
       <div className="contact-panel" data-reveal>
-        <p className="kicker">Start a conversation</p>
-        <h2 id="contact-title">Let’s build something remarkable.</h2>
-        <p>
-          I’m based in Türkiye and open to senior frontend roles, remote
-          collaborations and products worth caring about.
-        </p>
-        <div className="contact-actions">
-        <a className="button contact-button" href={`mailto:${profile.email}`}>
-          Email me <ArrowIcon diagonal />
-        </a>
-        <a className="button whatsapp-contact" href="https://wa.me/905825517897" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={21} /> Chat on WhatsApp <ArrowIcon diagonal /></a>
-        </div>
-        <div className="contact-meta">
-          <span>
-            {profile.location} · {profile.timezone}
-          </span>
-          <div>
-            {profile.socialLinks.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                {link.label}
-              </a>
-            ))}
+        <div className="contact-orb contact-orb-one" aria-hidden="true" /><div className="contact-orb contact-orb-two" aria-hidden="true" />
+        <div className="contact-copy">
+          <p className="kicker"><span className="status-dot" /> OPEN TO THE RIGHT OPPORTUNITY</p>
+          <h2 id="contact-title">Have a challenge<br />worth <em>building?</em></h2>
+          <p>I'm based in Antalya, Türkiye and interested in Senior Frontend, Frontend Lead and frontend-focused software engineering opportunities. Let's talk about your team and your product.</p>
+          <div className="contact-actions">
+            <a className="button contact-button" href={`mailto:${profile.email}`}>Email me <ArrowIcon diagonal /></a>
+            <a className="button whatsapp-contact" href="https://wa.me/905825517897" target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={20} /> WhatsApp · +90 582 551 7897 <ArrowIcon diagonal /></a>
           </div>
+          <div className="contact-meta"><span>{profile.location} · {profile.timezone}</span><div>{profile.socialLinks.filter(l=>l.label!=="Portfolio").map((link)=><a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div></div>
         </div>
       </div>
     </section>

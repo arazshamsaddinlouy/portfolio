@@ -1,5 +1,2 @@
-import { redirect } from "next/navigation";
-
-export default function NotFound() {
-  redirect("/");
-}
+import { permanentRedirect } from "next/navigation";
+export default function NotFound() { permanentRedirect("/"); }

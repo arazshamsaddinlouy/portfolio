@@ -1,12 +1,4 @@
 import type { MetadataRoute } from "next";
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://araz-portfolio.arazshamsaddinlouy.chatgpt.site",
-      lastModified: new Date("2026-08-13"),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return [{ url: "https://arazshams.vercel.app", lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 1 }];
 }

@@ -1,74 +1,66 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import type { PointerEvent } from "react";
 import { profile } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
 
-function PhotoEngineeringScene() {
-  const reduced = useReducedMotion();
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const x = useSpring(mouseX, { stiffness: 90, damping: 24, mass: 0.55 });
-  const y = useSpring(mouseY, { stiffness: 90, damping: 24, mass: 0.55 });
-  const photoX = useTransform(x, [-1, 1], [-11, 11]);
-  const photoY = useTransform(y, [-1, 1], [-9, 9]);
-  const rotateY = useTransform(x, [-1, 1], [-5, 5]);
-  const rotateX = useTransform(y, [-1, 1], [4, -4]);
-  const nearX = useTransform(x, [-1, 1], [-22, 22]);
-  const nearY = useTransform(y, [-1, 1], [-16, 16]);
-  const farX = useTransform(x, [-1, 1], [14, -14]);
-  const farY = useTransform(y, [-1, 1], [10, -10]);
-
-  const pointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduced || event.pointerType !== "mouse" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    mouseX.set(Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1)));
-    mouseY.set(Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1)));
+function PortraitScene() {
+  const reducedMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const x = useSpring(pointerX, { stiffness: 95, damping: 24 });
+  const y = useSpring(pointerY, { stiffness: 95, damping: 24 });
+  const rotateX = useTransform(y, [-1, 1], [3, -3]);
+  const rotateY = useTransform(x, [-1, 1], [-4, 4]);
+  const translateX = useTransform(x, [-1, 1], [-11, 11]);
+  const translateY = useTransform(y, [-1, 1], [-8, 8]);
+  const handleMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (reducedMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - bounds.left) / bounds.width * 2 - 1);
+    pointerY.set((event.clientY - bounds.top) / bounds.height * 2 - 1);
   };
-  const reset = () => { mouseX.set(0); mouseY.set(0); };
-
+  const reset = () => { pointerX.set(0); pointerY.set(0); };
   return (
-    <div className="portrait-tech-stage" onPointerMove={pointerMove} onPointerLeave={reset} onPointerCancel={reset} aria-label="Portrait of Araz Shamsaddinlouy with an animated engineering interface and technology labels">
-      <div className="portrait-backplane" aria-hidden="true"><span className="backplane-beam"/><span className="backplane-beam backplane-beam-two" /></div>
-      <motion.div className="portrait-visual-frame" style={reduced ? undefined : {x:photoX,y:photoY,rotateX,rotateY}}>
-        <div className="portrait-image-crop">
-          <Image src="/images/araz-portrait.webp" alt="Araz Shamsaddinlouy" fill priority sizes="(max-width: 800px) 340px, 450px" className="portrait-hero-image" />
-          <div className="portrait-image-shade" aria-hidden="true" />
-        </div>
-        <div className="portrait-frame-footer"><span>ARAZ SHAMSADDINLOUY</span><span>ENGINEER / BUILDER</span></div>
+    <div className="hero-visual" onPointerMove={handleMove} onPointerLeave={reset} aria-label="Professional portrait of Araz Shamsaddinlouy">
+      <div className="hero-visual-glow" aria-hidden="true" />
+      <div className="hero-visual-ring" aria-hidden="true" />
+      <motion.div className="hero-portrait-panel" style={reducedMotion ? undefined : { x: translateX, y: translateY, rotateX, rotateY }}>
+        <div className="hero-portrait-mask"><Image src="/images/araz-portrait.webp" alt="Araz Shamsaddinlouy" fill priority sizes="(max-width: 760px) 380px, 490px" /></div>
+        <div className="portrait-caption"><span>ARAZ / SHAMS</span><span>EST. 2015 — PRESENT</span></div>
       </motion.div>
-      <motion.div className="engineering-window" style={reduced ? undefined : {x:nearX,y:nearY}} aria-hidden="true">
-        <div className="engineering-window-title"><span>architecture.ts</span><span>↗</span></div>
-        <div className="engineering-code"><span className="code-purple">const</span> engineer = {'{'}<br/>  <span className="code-blue">focus</span>: <span className="code-green">&apos;product&apos;</span>,<br/>  <span className="code-blue">craft</span>: <span className="code-green">&apos;precision&apos;</span>,<br/>  <span className="code-blue">mindset</span>: <span className="code-green">&apos;scale&apos;</span><br/>{'}'};</div>
-      </motion.div>
-      <motion.div className="engineering-stack" style={reduced ? undefined : {x:farX,y:farY}} aria-label="Technologies: Next.js, Angular, Vue.js, Node.js">
-        <span className="engineering-stack-label">BUILDING WITH</span>
-        <div className="engineering-stack-rows"><span>Next.js</span><span>Angular</span><span>Vue.js</span><span>Node.js</span></div>
-      </motion.div>
-      <div className="portrait-side-index" aria-hidden="true">01 / ENGINEERING IN MOTION</div>
-      <div className="portrait-corner-line" aria-hidden="true" />
+      <div className="hero-floating-card hero-floating-card--top" aria-hidden="true">
+        <span className="floating-card-label"><i /> ACTIVE STACK</span>
+        <strong>React <span>·</span> Next.js <span>·</span> TypeScript</strong>
+      </div>
+      <div className="hero-floating-card hero-floating-card--bottom" aria-hidden="true">
+        <span className="floating-card-label">ENGINEERING MINDSET</span>
+        <div className="floating-code"><span>const</span> approach = {'{'}<br />&nbsp;&nbsp;quality: <em>true</em>,<br />&nbsp;&nbsp;scale: <em>'built-in'</em><br />{'}'};</div>
+      </div>
+      <span className="hero-visual-index" aria-hidden="true">/ BUILDING WHAT'S NEXT</span>
     </div>
   );
 }
 
 export default function HeroSection() {
   return (
-    <section className="hero shell hero-photo-edition" aria-labelledby="hero-title">
+    <section className="hero shell hero-reimagined" aria-labelledby="hero-title">
+      <div className="hero-backdrop-grid" aria-hidden="true" />
       <div className="hero-copy">
-        <p className="eyebrow">ARAZ SHAMSADDINLOUY <span className="hero-inline-separator">/</span> SOFTWARE ENGINEER</p>
-        <h1 id="hero-title">Building digital<br />things with <em>intent.</em></h1>
-        <p className="hero-headline">Senior Software Engineer <span className="hero-headline-separator">—</span> Frontend-focused</p>
-        <p className="hero-lede">I turn complex product ideas into distinctive, fast and accessible interfaces. 11+ years across fintech, e-commerce, enterprise software and cross-platform experiences.</p>
+        <p className="eyebrow"><span className="status-dot" /> FRONTEND ARCHITECTURE · TECHNICAL LEADERSHIP</p>
+        <h1 id="hero-title">Engineering<br /><span>digital products</span><br /><em>that last.</em></h1>
+        <p className="hero-headline">Senior Frontend Engineer <span>—</span> React · Next.js · TypeScript</p>
+        <p className="hero-lede">I architect thoughtful, high-performance interfaces and build the engineering foundations behind them. 11+ years across fintech, enterprise platforms, marketplaces and AI-enabled products.</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#work">Explore projects <ArrowIcon /></a>
-          <a className="button button-secondary" href={`mailto:${profile.email}`}>Get in touch <ArrowIcon diagonal /></a>
+          <a className="button button-primary" href="#work">Explore selected work <ArrowIcon /></a>
+          <a className="button button-secondary" href={`mailto:${profile.email}`}>Let's connect <ArrowIcon diagonal /></a>
         </div>
-        <div className="hero-footnotes"><span><b>11+</b> YEARS EXPERIENCE</span><span><b>04</b> FRONTEND ECOSYSTEMS</span><span><b>TR</b> ANTALYA / REMOTE</span></div>
+        <div className="hero-footnotes"><span><b>Antalya, Türkiye</b> REMOTE / RELOCATION</span><span><b>Lead · Architect · Build</b> FROM IDEA TO DELIVERY</span></div>
       </div>
-      <PhotoEngineeringScene />
-      <div className="hero-bottom-marker">SCROLL TO EXPLORE <span>↓</span></div>
+      <PortraitScene />
+      <a className="hero-bottom-marker" href="#impact">SCROLL TO EXPLORE <span>↓</span></a>
     </section>
   );
 }
