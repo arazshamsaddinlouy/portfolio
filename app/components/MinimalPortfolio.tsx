@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   education,
   experiences,
@@ -15,6 +15,14 @@ import {
 const WHATSAPP = "https://wa.me/905825517897";
 const LINKEDIN = "https://www.linkedin.com/in/araz-shams/";
 const GITHUB = "https://github.com/arazshamsaddinlouy";
+
+type SectionId = "work" | "experience" | "expertise" | "contact";
+const NAV_LINKS: { id: SectionId; label: string }[] = [
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "expertise", label: "Expertise" },
+  { id: "contact", label: "Contact" },
+];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span className="arrow" aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
@@ -62,6 +70,7 @@ export default function MinimalPortfolio() {
   const [showAllWork, setShowAllWork] = useState(false);
   const [showOldRoles, setShowOldRoles] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<SectionId | null>(null);
   // The newest role starts expanded so the entire row reads as an interactive accordion.
   const [expandedRole, setExpandedRole] = useState<string | null>(() => {
     const first = experiences[0];
@@ -69,6 +78,46 @@ export default function MinimalPortfolio() {
   });
   const reduced = useReducedMotion();
   const { scrollYProgress, scrollY } = useScroll();
+
+  // Keep the nav in sync with reading position, even when navigating using the
+  // keyboard, browser history, anchor links, or resizing a mobile viewport.
+  useEffect(() => {
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const headerHeight = document.querySelector<HTMLElement>(".topbar")?.getBoundingClientRect().height ?? 70;
+      const activationLine = headerHeight + Math.min(window.innerHeight * 0.2, 145);
+      let current: SectionId | null = null;
+
+      // Select the latest section that has passed the reading line; Open source
+      // and Education deliberately remain part of Expertise in the main nav.
+      for (const { id } of NAV_LINKS) {
+        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= activationLine) {
+          current = id;
+        }
+      }
+
+      // Contact sits near the end of a short page; ensure it still becomes active.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 32) {
+        current = "contact";
+      }
+      setActiveSection((previous) => previous === current ? previous : current);
+    };
+    const scheduleUpdate = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    window.addEventListener("hashchange", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+    };
+  }, []);
   // Give the sticky navigation a compact, elevated state after the first scroll.
   // The two thresholds prevent flicker when scrolling near the top.
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -91,7 +140,24 @@ export default function MinimalPortfolio() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
           <a className="wordmark" href="#top" aria-label="Araz Shamsaddinlouy home"><span className="brand-symbol">a<span>.</span></span><span className="brand-full">ARAZ SHAMS</span></a>
           <nav aria-label="Main navigation" className="main-nav">
-            <a href="#work">Work</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
+            {NAV_LINKS.map(({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={activeSection === id ? "is-active" : undefined}
+                aria-current={activeSection === id ? "location" : undefined}
+              >
+                {label}
+                {activeSection === id && (
+                  <motion.span
+                    className="nav-active-indicator"
+                    layoutId="active-nav-section"
+                    transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 36 }}
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            ))}
           </nav>
           <a className="topbar-email" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>Let&apos;s talk <Arrow diagonal /></a>
         </motion.div>
