@@ -6,7 +6,7 @@ export const profile: PortfolioProfile = {
   location: "Antalya, Türkiye",
   timezone: "UTC+3",
   email: "araz.shamsaddin@gmail.com",
-  portrait: "/images/araz-portrait.webp",
+  portrait: "/images/araz-minimal.webp",
   socialLinks: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/araz-shams/" },
     { label: "GitHub", href: "https://github.com/arazshamsaddinlouy" },
@@ -134,7 +134,7 @@ export const education: Education = { period: "2007 — 2009", degree: "Master o
 
 export const personSchema = {
   "@context": "https://schema.org", "@type": "Person", name: profile.name,
-  url: "https://arazshams.vercel.app", image: "https://arazshams.vercel.app/images/araz-portrait.webp", jobTitle: profile.role,
+  url: "https://arazshams.vercel.app", image: "https://arazshams.vercel.app/images/araz-minimal.webp", jobTitle: profile.role,
   description: "Senior Frontend Engineer with 11+ years of experience in React, Next.js, Angular, Vue, frontend architecture and technical leadership.",
   address: { "@type": "PostalAddress", addressLocality: "Antalya", addressCountry: "TR" },
   sameAs: profile.socialLinks.map((link) => link.href),

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true }, category: "technology", manifest: "/manifest.webmanifest",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
-export const viewport: Viewport = { themeColor: "#0a0f19", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f7f8f6", colorScheme: "light" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body>{children}</body></html>;
 }
