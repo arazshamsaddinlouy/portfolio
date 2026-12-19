@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
 import { useRef, useState, type ReactNode } from "react";
 import {
@@ -61,9 +61,15 @@ function SectionHeading({ id, index, title, detail }: { id: string; index: strin
 export default function MinimalPortfolio() {
   const [showAllWork, setShowAllWork] = useState(false);
   const [showOldRoles, setShowOldRoles] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [expandedRole, setExpandedRole] = useState<string | null>(null);
   const reduced = useReducedMotion();
   const { scrollYProgress, scrollY } = useScroll();
+  // Give the sticky navigation a compact, elevated state after the first scroll.
+  // The two thresholds prevent flicker when scrolling near the top.
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setIsScrolled((previous) => latest > 32 ? true : latest < 18 ? false : previous);
+  });
   const photoLift = useTransform(scrollY, [0, 650], [0, -55]);
   const photoTurn = useTransform(scrollY, [0, 650], [0, 7]);
   const auraDrift = useTransform(scrollY, [0, 650], [0, -22]);
@@ -74,14 +80,17 @@ export default function MinimalPortfolio() {
   return (
     <>
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <header className="topbar" id="top">
-        <div className="container topbar-inner">
+      <header className={`topbar${isScrolled ? " is-scrolled" : ""}`} id="top">
+        <motion.div className="container topbar-inner"
+          initial={reduced ? false : { opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
           <a className="wordmark" href="#top" aria-label="Araz Shamsaddinlouy home"><span className="brand-symbol">a<span>.</span></span><span className="brand-full">ARAZ SHAMS</span></a>
           <nav aria-label="Main navigation" className="main-nav">
             <a href="#work">Work</a><a href="#experience">Experience</a><a href="#expertise">Expertise</a><a href="#contact">Contact</a>
           </nav>
           <a className="topbar-email" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>Let&apos;s talk <Arrow diagonal /></a>
-        </div>
+        </motion.div>
       </header>
 
       <main>
