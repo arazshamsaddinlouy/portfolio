@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { motion, useReducedMotion } from "motion/react";
 import { projects } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
@@ -22,7 +24,7 @@ export default function WorkSection() {
               <div className="project-art-grid" />
               <div className="project-art-topline"><span>SELECTED / {project.number}</span><span>2026 EDITION</span></div>
               <div className="project-art-center">
-                {project.image ? <img src={project.image} alt={`${project.name} brand mark`} loading="lazy" /> : <strong className="project-monogram">{project.monogram}</strong>}
+                {project.image ? <Image src={project.image} alt={`${project.name} brand mark`} width={320} height={320} sizes="(max-width: 700px) 180px, 240px" unoptimized /> : <strong className="project-monogram">{project.monogram}</strong>}
               </div>
               <div className="project-art-decoration" aria-hidden="true"><span /><span /><span /></div>
               <div className="project-art-bottomline"><span>{project.visualLabel}</span><span>↗</span></div>

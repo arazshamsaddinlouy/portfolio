@@ -37,9 +37,9 @@ function PortraitScene() {
       </div>
       <div className="hero-floating-card hero-floating-card--bottom" aria-hidden="true">
         <span className="floating-card-label">ENGINEERING MINDSET</span>
-        <div className="floating-code"><span>const</span> approach = {'{'}<br />&nbsp;&nbsp;quality: <em>true</em>,<br />&nbsp;&nbsp;scale: <em>'built-in'</em><br />{'}'};</div>
+        <div className="floating-code"><span>const</span> approach = {'{'}<br />&nbsp;&nbsp;quality: <em>true</em>,<br />&nbsp;&nbsp;scale: <em>&apos;built-in&apos;</em><br />{'}'};</div>
       </div>
-      <span className="hero-visual-index" aria-hidden="true">/ BUILDING WHAT'S NEXT</span>
+      <span className="hero-visual-index" aria-hidden="true">/ BUILDING WHAT&apos;S NEXT</span>
     </div>
   );
 }
@@ -55,7 +55,7 @@ export default function HeroSection() {
         <p className="hero-lede">I architect thoughtful, high-performance interfaces and build the engineering foundations behind them. 11+ years across fintech, enterprise platforms, marketplaces and AI-enabled products.</p>
         <div className="hero-actions">
           <a className="button button-primary" href="#work">Explore selected work <ArrowIcon /></a>
-          <a className="button button-secondary" href={`mailto:${profile.email}`}>Let's connect <ArrowIcon diagonal /></a>
+          <a className="button button-secondary" href={`mailto:${profile.email}`}>Let&apos;s connect <ArrowIcon diagonal /></a>
         </div>
         <div className="hero-footnotes"><span><b>Antalya, Türkiye</b> REMOTE / RELOCATION</span><span><b>Lead · Architect · Build</b> FROM IDEA TO DELIVERY</span></div>
       </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { experiences } from "../../data/portfolio";
 
 export default function ExperienceSection() {
@@ -13,7 +14,7 @@ export default function ExperienceSection() {
             <aside><span className="experience-item-index">{String(index + 1).padStart(2,"0")}</span><time>{item.period}</time><span>{item.location}</span></aside>
             <div className="experience-role">
               <div className="company-lockup"><span className="company-logo">
-                {item.logo ? <img src={item.logo} alt={`${item.company} logo`} loading="lazy" /> : <span className="company-logo-fallback">{item.company.slice(0,2)}</span>}
+                {item.logo ? <Image src={item.logo} alt={`${item.company} logo`} width={96} height={96} sizes="96px" unoptimized /> : <span className="company-logo-fallback">{item.company.slice(0,2)}</span>}
               </span><span className="company-name">{item.company}</span></div>
               <h3>{item.role}</h3>
               <p className="experience-summary">{item.summary}</p>

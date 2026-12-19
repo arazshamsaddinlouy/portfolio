@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { education } from "../../data/portfolio";
 import ArrowIcon from "../common/ArrowIcon";
 
@@ -11,7 +12,7 @@ export default function EducationSection() {
     >
       <div className="education-brand">
         <p className="kicker">Education</p>
-        <img
+        <Image
           src={education.logo}
           alt={`${education.university} logo`}
           width="540"
