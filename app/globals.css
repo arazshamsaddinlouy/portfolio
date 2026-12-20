@@ -239,3 +239,107 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-2px)}
  .topbar.is-scrolled .main-nav{border-top-color:rgba(133,156,164,.18)}
 }
 @media(prefers-reduced-motion:reduce){.hero-accent,.hero h1::after,.portrait-aura,.portrait-orbit-one{animation:none!important}}
+
+/* === V5 refinement: quietly kinetic floating header / expressive editorial work === */
+/* Glass is nearly opaque to prevent hero lettering bleeding through. The floating
+   surface distinguishes navigation from content without a full-width heavy box. */
+.topbar,.topbar.is-scrolled{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:0;height:81px;overflow:visible}
+.topbar.is-scrolled{height:71px}
+.topbar-inner{height:60px;min-height:60px;margin-top:10px;padding-inline:17px;position:relative;isolation:isolate;border-radius:18px;border:1px solid rgba(153,174,180,.24);background:rgba(252,253,253,.965);backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);box-shadow:0 7px 25px rgba(29,53,71,.055);transition:margin-top .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),min-height .35s,background .35s,box-shadow .35s}
+.topbar.is-scrolled .topbar-inner{margin-top:6px;height:55px;min-height:55px;background:rgba(252,253,253,.982);backdrop-filter:blur(36px) saturate(140%);-webkit-backdrop-filter:blur(36px) saturate(140%);box-shadow:0 12px 34px rgba(28,50,72,.13),0 2px 6px rgba(28,50,72,.035)}
+.topbar-inner>*{position:relative;z-index:1}
+/* Self-running signature light: subtle, no pointer or mouse movement tracking. */
+.topbar-inner::before{content:"";position:absolute;z-index:0;pointer-events:none;top:-1px;left:16%;width:86px;height:2px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(38,103,243,.65),transparent);animation:nav-light-travel 12s ease-in-out infinite alternate}
+.topbar-inner::after{content:"";position:absolute;z-index:0;pointer-events:none;right:14%;top:4px;width:128px;height:38px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(70,126,249,.09),transparent 70%);filter:blur(9px);animation:nav-glow-drift 9s ease-in-out infinite alternate}
+.wordmark{position:relative}.brand-orbit{position:absolute;left:24px;top:7px;width:5px;height:5px;border-radius:50%;background:#7da3ff;box-shadow:0 0 0 3px rgba(91,137,242,.1);animation:brand-orbit-pulse 4.8s ease-in-out infinite}
+.nav-active-spark{display:inline-grid;place-items:center;max-width:0;opacity:0;transform:scale(.5) rotate(-15deg);margin-right:0;color:var(--accent);transition:max-width .3s ease,opacity .3s ease,transform .35s ease,margin-right .3s ease}
+.main-nav a.is-active .nav-active-spark{max-width:12px;opacity:1;transform:scale(1) rotate(0);margin-right:5px}
+.topbar-email svg{flex:none;transition:transform .25s ease}
+.topbar-email:hover svg{transform:translate(2px,-2px)}
+@keyframes nav-light-travel{0%{left:9%;opacity:.24}50%{opacity:.62}100%{left:78%;opacity:.28}}
+@keyframes nav-glow-drift{0%{transform:translateX(-16px);opacity:.36}100%{transform:translateX(18px);opacity:1}}
+@keyframes brand-orbit-pulse{0%,100%{transform:scale(.72);opacity:.58}50%{transform:scale(1.2);opacity:1}}
+
+/* Selected work: higher craft, same compact two-column layout. */
+.projects-grid{column-gap:26px;row-gap:2px}
+.work-item{isolation:isolate;overflow:visible;min-height:157px;padding:22px 9px 21px;border-bottom-color:rgba(147,165,162,.3);border-radius:11px 11px 2px 2px;transition:border-color .3s ease,box-shadow .3s ease,background .3s ease}
+.work-item::before{content:"";position:absolute;z-index:-1;inset:4px -2px 3px;pointer-events:none;border-radius:13px;background:linear-gradient(118deg,rgba(224,234,255,.82),rgba(245,249,255,.4) 62%,transparent);opacity:0;transform:scale(.985);transition:opacity .32s cubic-bezier(.16,1,.3,1),transform .32s cubic-bezier(.16,1,.3,1)}
+.work-item::after{content:"";position:absolute;bottom:-1px;left:9px;right:9px;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--accent),#9db8f6 55%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.work-card-link:hover .work-item::before,.work-card-link:focus-visible .work-item::before{opacity:1;transform:scale(1)}
+.work-card-link:hover .work-item::after,.work-card-link:focus-visible .work-item::after{transform:scaleX(1)}
+.work-card-link:hover .work-item{border-bottom-color:transparent;box-shadow:0 11px 20px -20px rgba(37,95,188,.9)}
+.work-card-link{border-radius:13px}
+.work-identity{position:relative;width:48px;flex:0 0 48px;align-self:flex-start}
+.work-image{width:47px;height:47px;border-radius:12px;box-shadow:0 5px 17px rgba(50,76,88,.045);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.work-identity-glyph{position:absolute;right:-8px;bottom:-9px;display:grid;place-items:center;width:20px;height:20px;border:1px solid rgba(120,153,212,.22);border-radius:7px;background:#fff;color:#3868c3;box-shadow:0 3px 9px rgba(32,67,94,.08);transition:transform .3s cubic-bezier(.16,1,.3,1),background .3s}
+.work-card-link:hover .work-identity-glyph,.work-card-link:focus-visible .work-identity-glyph{transform:translate(1px,-3px) rotate(-7deg);background:#eaf1ff}
+.work-card-link:hover .work-image,.work-card-link:focus-visible .work-image{transform:translateY(-3px);border-color:rgba(91,135,235,.4);box-shadow:0 8px 16px rgba(34,91,163,.12)}
+.work-type{display:inline-flex;align-items:center;gap:6px;color:#346ad6;font-size:10px;font-weight:700}
+.work-type svg{opacity:.75;flex:none}
+.work-visit{width:auto;min-width:28px;gap:5px;padding:5px;border-radius:8px;transition:background .25s ease,color .25s ease,transform .25s ease}
+.work-visit-text{font-size:10px;font-weight:740;max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .28s ease,opacity .28s ease}
+.work-card-link:hover .work-visit-text,.work-card-link:focus-visible .work-visit-text{max-width:56px;opacity:1}
+.private-label{display:inline-flex;align-items:center;gap:5px}
+.work-card-link:hover .work-visit,.work-card-link:focus-visible .work-visit{background:rgba(221,233,255,.9);transform:translate(1px,-2px)}
+.work-item.is-private::before{display:none}
+/* Improve secondary sections with consistent, minimal icon language. */
+.expertise-row h3{display:flex;align-items:center;gap:9px}
+.expertise-icon{display:inline-grid;place-items:center;flex:none;color:#3b6fd3;width:25px;height:25px;border-radius:8px;background:rgba(230,237,251,.75)}
+.open-logo{background:linear-gradient(140deg,rgba(247,250,255,.95),rgba(227,238,255,.8));color:#3170bb;border-color:rgba(142,175,219,.45)}
+@media(max-width:960px){
+ .topbar-inner{padding-inline:12px}
+ .projects-grid{column-gap:17px}
+ .work-item{padding-inline:6px;min-height:162px}
+}
+@media(max-width:650px){
+ html{scroll-padding-top:118px}
+ #work,#experience,#expertise,#open,#contact{scroll-margin-top:120px}
+ .topbar,.topbar.is-scrolled{height:auto;min-height:111px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+ .topbar.is-scrolled{min-height:101px}
+ .topbar-inner{width:calc(100% - 20px);height:auto;min-height:93px;margin-top:6px;padding:6px 11px 6px;column-gap:8px;row-gap:2px;border-radius:15px;background:rgba(252,253,253,.97)}
+ .topbar.is-scrolled .topbar-inner{height:auto;min-height:87px;margin-top:5px;padding-block:5px;background:rgba(252,253,253,.985)}
+ .topbar-inner::before{width:58px;animation-duration:15s}
+ .topbar-inner::after{display:none}
+ .brand-orbit{left:18px;top:4px}
+ .main-nav{margin:0;scrollbar-width:none}
+ .main-nav a{padding:7px 10px}
+ .nav-active-spark{display:none}
+ .work-item{min-height:0;padding:16px 5px;gap:13px}
+ .work-identity{width:44px;flex-basis:44px}
+ .work-image{width:42px;height:42px}
+ .work-identity-glyph{width:18px;height:18px;right:-6px;bottom:-8px}
+ .work-description{-webkit-line-clamp:2}
+ .work-visit-text{max-width:0!important;opacity:0!important}
+ .work-type{gap:4px}
+ .expertise-icon{width:23px;height:23px}
+}
+@media(hover:none),(pointer:coarse){
+ .work-visit-text{max-width:0;opacity:0}
+ .work-item::before{display:none}
+ .work-item::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .topbar-inner::before,.topbar-inner::after,.brand-orbit{animation:none!important}
+ .work-item::before,.work-item::after,.work-identity-glyph,.work-image,.nav-active-spark{transition:none!important}
+}
+
+/* Recognizable, lightweight social icons instead of generic outbound arrows. */
+.social-link{gap:7px;padding:0 6px;border-radius:8px;transition:color .22s ease,background-color .22s ease,transform .22s ease}
+.social-icon{display:inline-block;flex:none;vertical-align:middle;transition:transform .22s cubic-bezier(.16,1,.3,1),color .22s ease}
+.social-icon-linkedin{color:#0a66c2}
+.social-icon-github{color:#252b30}
+.social-icon-email{color:#5d7182}
+.social-icon-whatsapp{color:#168761}
+.social-link:hover,.social-link:focus-visible{background:rgba(38,103,243,.065);transform:translateY(-2px)}
+.social-link:hover .social-icon,.social-link:focus-visible .social-icon{transform:scale(1.12)}
+.contact-links a{gap:7px;min-height:28px}
+.contact-links a:hover .social-icon{transform:translateY(-1px)}
+@media(max-width:650px){
+  .hero-cta{gap:5px 9px}
+  .social-link{min-height:38px;padding-inline:6px;font-size:11px}
+  .social-link .social-icon{width:17px;height:17px}
+  .contact-links{gap:9px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .social-link,.social-icon{transition:none!important;transform:none!important}
+}

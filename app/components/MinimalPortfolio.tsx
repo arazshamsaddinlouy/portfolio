@@ -25,6 +25,58 @@ const NAV_LINKS: { id: SectionId; label: string; shortLabel: string; selector: s
   { id: "contact", label: "Contact", shortLabel: "Contact", selector: ".bottom-grid" },
 ];
 
+type GlyphName = "layers" | "network" | "wallet" | "sparkles" | "store" | "chart" | "code" | "external" | "lock" | "calendar" | "music" | "terminal" | "shield" | "server" | "arrow-down";
+
+/** Small, original outline icons, kept inline to avoid an icon font and extra dependencies. */
+function Glyph({ name, size = 15 }: { name: GlyphName; size?: number }) {
+  const props = { width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const, focusable: false as const };
+  switch (name) {
+    case "layers": return <svg {...props}><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>;
+    case "network": return <svg {...props}><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="2" y="16" width="6" height="5" rx="1.2"/><rect x="16" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M5 16v-4h14v4"/></svg>;
+    case "wallet": return <svg {...props}><rect x="3" y="6" width="18" height="15" rx="2.4"/><path d="M3 9V5a2 2 0 0 1 2-2h13"/><path d="M15 12h6v5h-6a2.5 2.5 0 0 1 0-5Z"/><path d="M16.5 14.5h.01"/></svg>;
+    case "sparkles": return <svg {...props}><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2ZM19 17l.6 1.4L21 19l-1.4.6L19 21l-.6-1.4L17 19l1.4-.6L19 17Z"/></svg>;
+    case "store": return <svg {...props}><path d="M3 10 5 4h14l2 6v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0v-2ZM5 15v6h14v-6M9 21v-5h6v5"/></svg>;
+    case "chart": return <svg {...props}><path d="M4 4v16h17"/><path d="m7 16 5-6 4 3 5-7"/><path d="M17 6h4v4"/></svg>;
+    case "code": return <svg {...props}><path d="m8 7-5 5 5 5M16 7l5 5-5 5m-3-13-3 18"/></svg>;
+    case "external": return <svg {...props}><path d="M7 17 17 7M9 7h8v8"/></svg>;
+    case "lock": return <svg {...props}><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>;
+    case "calendar": return <svg {...props}><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3m4 0h3m-10 4h3"/></svg>;
+    case "music": return <svg {...props}><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>;
+    case "terminal": return <svg {...props}><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>;
+    case "shield": return <svg {...props}><path d="m12 2 8 4v6c0 5-3.3 8.4-8 10-4.7-1.6-8-5-8-10V6l8-4Z"/><path d="m9 12 2 2 4-4"/></svg>;
+    case "server": return <svg {...props}><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>;
+    case "arrow-down": return <svg {...props}><path d="M12 4v16m-6-6 6 6 6-6"/></svg>;
+  }
+}
+
+function workGlyph(name: string): GlyphName {
+  const label = name.toLowerCase();
+  if (label.includes("dealy")) return "layers";
+  if (label.includes("clearing") || label.includes("isc")) return "network";
+  if (label.includes("niwan")) return "wallet";
+  if (label.includes("a-gos")) return "sparkles";
+  if (label.includes("mall")) return "store";
+  if (label.includes("propt")) return "chart";
+  return "code";
+}
+
+type SocialIconName = "linkedin" | "github" | "email" | "whatsapp";
+
+/** Inline social SVGs: no icon font, extra dependency, or layout shift. */
+function SocialIcon({ name, size = 18 }: { name: SocialIconName; size?: number }) {
+  const common = { width: size, height: size, viewBox: "0 0 24 24", "aria-hidden": true as const, focusable: false as const, className: `social-icon social-icon-${name}` };
+  switch (name) {
+    case "linkedin":
+      return <svg {...common} fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.37-1.852 3.601 0 4.267 2.37 4.267 5.455v6.288ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124Zm1.782 13.019H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.729C24 .774 23.204 0 22.225 0Z" /></svg>;
+    case "github":
+      return <svg {...common} fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.8a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.41.1 2.66.64.7 1.03 1.6 1.03 2.7 0 3.84-2.34 4.69-4.57 4.93.36.31.68.91.68 1.83v2.72c0 .26.18.57.69.48A10 10 0 0 0 12 2Z" /></svg>;
+    case "email":
+      return <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="m3.5 7 8.5 6 8.5-6" /></svg>;
+    case "whatsapp":
+      return <svg {...common} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20.3l1.5-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.5c.4 3.2 3.1 5.7 6.2 6.1.6.1 1.1-.6 1.5-1.1l-1.9-1-1.1 1c-1.4-.6-2.4-1.7-3-3l.9-1.2-1-1.8c-.9.3-1.5.7-1.6 1Z"/></svg>;
+  }
+}
+
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span className="arrow" aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
 }
@@ -168,7 +220,7 @@ export default function MinimalPortfolio() {
           initial={reduced ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-          <a className="wordmark" href="#top" aria-label="Araz Shamsaddinlouy home"><span className="brand-symbol">a<span>.</span></span><span className="brand-full">ARAZ SHAMS</span></a>
+          <a className="wordmark" href="#top" aria-label="Araz Shamsaddinlouy home"><span className="brand-symbol">a<span>.</span></span><span className="brand-full">ARAZ SHAMS</span><span className="brand-orbit" aria-hidden="true" /></a>
           <nav ref={navRef} aria-label="Main navigation" className="main-nav">
             {NAV_LINKS.map(({ id, label, shortLabel }) => (
               <a
@@ -186,12 +238,12 @@ export default function MinimalPortfolio() {
                     aria-hidden="true"
                   />
                 )}
-                <span className="nav-link-label nav-label-full">{label}</span>
+                <span className="nav-active-spark" aria-hidden="true"><Glyph name="sparkles" size={12} /></span><span className="nav-link-label nav-label-full">{label}</span>
                 <span className="nav-link-label nav-label-small">{shortLabel}</span>
               </a>
             ))}
           </nav>
-          <a className="topbar-email" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>Let&apos;s talk <Arrow diagonal /></a>
+          <a className="topbar-email" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>Let&apos;s talk <Glyph name="external" size={15} /></a>
         </motion.div>
       </header>
 
@@ -204,10 +256,10 @@ export default function MinimalPortfolio() {
             <Reveal delay={0.16}><p className="hero-description">Senior Frontend Engineer &amp; Frontend Lead with <strong>11+ years</strong> building reliable fintech, enterprise and commerce products. I turn complex systems into fast, maintainable experiences.</p></Reveal>
             <Reveal delay={0.22} className="hero-cta">
               <a className="link-cta primary-cta" href="#work">Selected work <Arrow /></a>
-              <a className="link-cta" href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a>
-              <a className="link-cta" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a>
-              <a className="link-cta" href={`mailto:${profile.email}`}>Email <Arrow diagonal /></a>
-              <a className="link-cta" href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp <Arrow diagonal /></a>
+              <a className="link-cta social-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><SocialIcon name="linkedin" /> LinkedIn</a>
+              <a className="link-cta social-link" href={GITHUB} target="_blank" rel="noopener noreferrer"><SocialIcon name="github" /> GitHub</a>
+              <a className="link-cta social-link" href={`mailto:${profile.email}`}><SocialIcon name="email" /> Email</a>
+              <a className="link-cta social-link" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><SocialIcon name="whatsapp" /> WhatsApp</a>
             </Reveal>
           </div>
           <Reveal delay={0.10} className="hero-portrait-wrap">
@@ -242,18 +294,18 @@ export default function MinimalPortfolio() {
                 <DepthTrack direction={i % 2 === 0 ? 1 : -1}>
                   {(() => {
                     const card = (
-                      <motion.article className={`work-item${project.url ? " has-link" : ""}`}
+                      <motion.article className={`work-item tone-${i % 3}${project.url ? " has-link" : " is-private"}`}
                         style={reduced ? undefined : { transformPerspective: 1200 }}
-                        whileHover={reduced ? undefined : { rotateX: -2, rotateY: i % 2 === 0 ? 2 : -2, y: -3 }}
+                        whileHover={reduced || !project.url ? undefined : { rotateX: -2, rotateY: i % 2 === 0 ? 2 : -2, y: -3 }}
                         transition={{ type: "spring", stiffness: 210, damping: 23 }}>
-                        <div className="work-image" aria-hidden="true"><Image src={project.image} alt="" width={58} height={58} sizes="58px" unoptimized /></div>
+                        <div className="work-identity" aria-hidden="true"><div className="work-image"><Image src={project.image} alt="" width={58} height={58} sizes="58px" unoptimized /></div><span className="work-identity-glyph"><Glyph name={workGlyph(project.name)} size={12}/></span></div>
                         <div className="work-content">
                           <div className="work-titleline"><h3>{project.name}</h3><span className="work-number">{project.number}</span></div>
-                          <p className="work-type">{project.type}</p>
+                          <p className="work-type"><Glyph name={workGlyph(project.name)} size={12} />{project.type}</p>
                           <p className="work-description">{project.description}</p>
                           <div className="work-bottom">
                             <span>{project.technologies.slice(0, 3).join("  ·  ")}</span>
-                            {project.url ? <span className="work-visit" aria-hidden="true"><Arrow diagonal /></span> : <span className="private-label">Private work</span>}
+                            {project.url ? <span className="work-visit" aria-hidden="true"><span className="work-visit-text">Explore</span><Glyph name="external" size={17}/></span> : <span className="private-label"><Glyph name="lock" size={11}/> Private work</span>}
                           </div>
                         </div>
                       </motion.article>
@@ -313,7 +365,7 @@ export default function MinimalPortfolio() {
           <div className="expertise-list">
             {skillGroups.map((group, i) => (
               <Reveal key={group.title} delay={i * 0.045}>
-                <div className="expertise-row"><h3>{group.title}</h3><p>{group.items.join("  ·  ")}</p></div>
+                <div className="expertise-row"><h3><span className="expertise-icon"><Glyph name={(["code", "layers", "shield", "server"] as GlyphName[])[i % 4]} size={15}/></span>{group.title}</h3><p>{group.items.join("  ·  ")}</p></div>
               </Reveal>
             ))}
           </div>
@@ -324,7 +376,7 @@ export default function MinimalPortfolio() {
           <div className="open-grid">
             {openSourceProjects.map((project, index) => (
               <Reveal key={project.name} delay={index * 0.06}>
-                <DepthTrack direction={index === 0 ? 1 : -1}><div className="open-row"><span className="open-logo" aria-hidden="true">{index === 0 ? "◷" : "♫"}</span>
+                <DepthTrack direction={index === 0 ? 1 : -1}><div className="open-row"><span className="open-logo" aria-hidden="true"><Glyph name={index === 0 ? "calendar" : "music"} size={19}/></span>
                   <div><span className="micro-label">{project.category}</span><h3>{project.name}</h3><p>{project.description}</p>
                     <div className="open-links">{project.links.map(link=><a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link.label} <Arrow diagonal /></a>)}</div>
                   </div>
@@ -338,7 +390,7 @@ export default function MinimalPortfolio() {
           <Reveal className="education-column"><span className="micro-label">05 / EDUCATION</span><h2>{education.degree}</h2><p>{education.field}</p><a href={education.url} target="_blank" rel="noopener noreferrer">{education.university}, UK <Arrow diagonal /></a><span className="education-year">{education.period} · English fluent · Persian native · Turkish basic</span></Reveal>
           <Reveal className="contact-column"><span className="micro-label">06 / GET IN TOUCH</span><h2 id="contact">Let&apos;s make something good.</h2><p>Based in Antalya. Open to international remote work and relocation with sponsorship.</p>
             <a className="contact-primary" href={`mailto:${profile.email}`}>{profile.email} <Arrow diagonal /></a>
-            <div className="contact-links"><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">WhatsApp · +90 582 551 7897 <Arrow diagonal /></a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow diagonal /></a><a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub <Arrow diagonal /></a></div>
+            <div className="contact-links"><a href={WHATSAPP} target="_blank" rel="noopener noreferrer"><SocialIcon name="whatsapp" size={16} /> WhatsApp · +90 582 551 7897</a><a href={LINKEDIN} target="_blank" rel="noopener noreferrer"><SocialIcon name="linkedin" size={16} /> LinkedIn</a><a href={GITHUB} target="_blank" rel="noopener noreferrer"><SocialIcon name="github" size={16} /> GitHub</a></div>
           </Reveal>
         </section>
       </main>
